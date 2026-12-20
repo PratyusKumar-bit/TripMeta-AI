@@ -1,4 +1,4 @@
-const API_URL = "http://127.0.0.1:8001/auth/reset-password";
+const API_URL = "https://tripmeta-ai-1.onrender.com/auth/reset-password";
 
 const resetForm = document.getElementById("resetForm");
 const passwordInput = document.getElementById("password");

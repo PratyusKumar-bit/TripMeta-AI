@@ -5,7 +5,7 @@
 // TRIPMETA AI - CONFIGURATION
 // ==========================================
 
-const API_BASE_URL = "http://127.0.0.1:8010";
+const API_BASE_URL = "https://tripmeta-ai-1.onrender.com";
 const TRIP_API_URL = `${API_BASE_URL}/plan-trip`;
 
 const tripForm = document.getElementById("tripForm");

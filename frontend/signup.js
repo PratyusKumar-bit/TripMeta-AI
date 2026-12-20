@@ -6,7 +6,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const message = document.getElementById("message");
     const submitButton = document.getElementById("submitButton");
 
-    const API_URL = "http://127.0.0.1:8010/auth/register";
+    const API_URL = "https://tripmeta-ai-1.onrender.com/auth/register";
 
     function showMessage(text, type = "error") {
         if (!message) {
