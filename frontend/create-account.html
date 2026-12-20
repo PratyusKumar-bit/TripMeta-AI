@@ -1,0 +1,649 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10132b">
+    <title>Create Account | TripMeta AI</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #10132b;
+            --card: rgba(25, 30, 64, 0.88);
+            --primary: #7765ff;
+            --cyan: #35d9e8;
+            --text: #f7f8ff;
+            --muted: #a5abc8;
+            --border: rgba(255, 255, 255, 0.12);
+            --danger: #ff858f;
+            --success: #66e5b0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            padding: 28px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: "Inter", sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(ellipse at 12% 10%, rgba(105, 78, 255, .22), transparent 38%),
+                radial-gradient(ellipse at 90% 85%, rgba(25, 211, 226, .14), transparent 35%),
+                var(--bg);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .page {
+            width: 100%;
+            max-width: 1050px;
+            display: grid;
+            grid-template-columns: .95fr 1.05fr;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: 26px;
+            background: var(--card);
+            box-shadow: 0 25px 90px rgba(0, 0, 0, .3);
+            backdrop-filter: blur(20px);
+        }
+
+        .welcome-panel {
+            position: relative;
+            min-height: 690px;
+            padding: 42px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(255,255,255,.14), transparent 35%),
+                linear-gradient(145deg, #5142d9 0%, #3932a0 45%, #126c91 100%);
+        }
+
+        .welcome-panel::before,
+        .welcome-panel::after {
+            content: "";
+            position: absolute;
+            border: 1px solid rgba(255,255,255,.14);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .welcome-panel::before {
+            width: 310px;
+            height: 310px;
+            right: -115px;
+            top: 170px;
+        }
+
+        .welcome-panel::after {
+            width: 220px;
+            height: 220px;
+            right: -70px;
+            top: 215px;
+        }
+
+        .brand,
+        .welcome-content,
+        .panel-footer {
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: -.7px;
+        }
+
+        .brand-icon {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            background: rgba(255,255,255,.17);
+            border: 1px solid rgba(255,255,255,.25);
+            font-size: 23px;
+        }
+
+        .brand span {
+            color: #72f1f1;
+        }
+
+        .welcome-content {
+            margin: 65px 0;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 13px;
+            border: 1px solid rgba(255,255,255,.2);
+            border-radius: 30px;
+            background: rgba(255,255,255,.1);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: .4px;
+        }
+
+        .welcome-content h1 {
+            margin: 24px 0 18px;
+            font-size: clamp(34px, 4vw, 49px);
+            line-height: 1.12;
+            letter-spacing: -2px;
+        }
+
+        .welcome-content h1 span {
+            color: #78f0ed;
+        }
+
+        .welcome-content p {
+            max-width: 360px;
+            color: rgba(255,255,255,.78);
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .travel-illustration {
+            margin-top: 35px;
+            max-width: 340px;
+            padding: 19px;
+            border: 1px solid rgba(255,255,255,.2);
+            border-radius: 18px;
+            background: rgba(255,255,255,.09);
+        }
+
+        .travel-illustration .icons {
+            margin-bottom: 12px;
+            font-size: 27px;
+            letter-spacing: 9px;
+        }
+
+        .travel-illustration strong {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 13px;
+        }
+
+        .travel-illustration small {
+            color: rgba(255,255,255,.72);
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .panel-footer {
+            color: rgba(255,255,255,.65);
+            font-size: 11px;
+        }
+
+        .form-panel {
+            padding: 43px 42px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .mobile-brand {
+            display: none;
+        }
+
+        .form-heading {
+            margin-bottom: 27px;
+        }
+
+        .form-heading h2 {
+            margin-bottom: 10px;
+            font-size: 29px;
+            letter-spacing: -1px;
+        }
+
+        .form-heading p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #e6e8fb;
+        }
+
+        .input-wrap {
+            position: relative;
+        }
+
+        .input-wrap input {
+            width: 100%;
+            height: 48px;
+            padding: 0 58px 0 43px;
+            outline: none;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            color: var(--text);
+            background: rgba(9, 12, 34, .55);
+            font-family: inherit;
+            font-size: 13px;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        .input-wrap input::placeholder {
+            color: #777e9e;
+        }
+
+        .input-wrap input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(119,101,255,.15);
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a7a4ff;
+            font-size: 15px;
+            pointer-events: none;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            padding: 5px;
+            border: none;
+            color: #aeb4d4;
+            background: transparent;
+            cursor: pointer;
+            font-size: 11px;
+            font-family: inherit;
+        }
+
+        .toggle-password:hover {
+            color: white;
+        }
+
+        .form-options {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            margin: 2px 0 19px;
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .form-options input {
+            margin-top: 3px;
+            accent-color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .form-options a,
+        .login-link a {
+            color: #8e85ff;
+            font-weight: 600;
+        }
+
+        .form-options a:hover,
+        .login-link a:hover {
+            color: var(--cyan);
+        }
+
+        .submit-btn {
+            width: 100%;
+            min-height: 49px;
+            border: 0;
+            border-radius: 11px;
+            color: white;
+            background: linear-gradient(100deg, #7562ff, #4d78f5 65%, #24b9d3);
+            box-shadow: 0 8px 25px rgba(93, 92, 245, .22);
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform .2s, opacity .2s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .submit-btn:disabled {
+            opacity: .65;
+            cursor: wait;
+            transform: none;
+        }
+
+        .message {
+            display: none;
+            margin: 14px 0 0;
+            padding: 11px 12px;
+            border-radius: 9px;
+            font-size: 12px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .message.error {
+            display: block;
+            color: var(--danger);
+            border: 1px solid rgba(255,133,143,.2);
+            background: rgba(255,133,143,.08);
+        }
+
+        .message.success {
+            display: block;
+            color: var(--success);
+            border: 1px solid rgba(102,229,176,.2);
+            background: rgba(102,229,176,.08);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin: 23px 0;
+            color: #777e9e;
+            font-size: 11px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            height: 1px;
+            flex: 1;
+            background: var(--border);
+        }
+
+        .login-link {
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .security-note {
+            margin-top: 22px;
+            text-align: center;
+            color: #777e9e;
+            font-size: 10px;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 800px) {
+            .page {
+                max-width: 510px;
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-panel {
+                display: none;
+            }
+
+            .form-panel {
+                padding: 32px 26px;
+            }
+
+            .mobile-brand {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                margin-bottom: 34px;
+                font-size: 19px;
+                font-weight: 800;
+            }
+
+            .mobile-brand .brand-icon {
+                background: linear-gradient(135deg, #7562ff, #19b8d1);
+            }
+
+            .mobile-brand span {
+                color: #77e8ed;
+            }
+
+            .form-heading h2 {
+                font-size: 27px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            body {
+                padding: 12px;
+            }
+
+            .form-panel {
+                padding: 25px 17px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="page">
+
+        <!-- LEFT WELCOME PANEL -->
+        <section class="welcome-panel">
+            <a class="brand" href="./index.html">
+                <div class="brand-icon">✈</div>
+                <div>TripMeta <span>AI</span></div>
+            </a>
+
+            <div class="welcome-content">
+                <div class="eyebrow">✦ YOUR NEXT ADVENTURE STARTS HERE</div>
+
+                <h1>
+                    Travel more.<br>
+                    Worry less.<br>
+                    <span>Explore freely.</span>
+                </h1>
+
+                <p>
+                    Discover new destinations, plan memorable journeys
+                    and make every trip count with your personal AI travel planner.
+                </p>
+
+                <div class="travel-illustration">
+                    <div class="icons">🏔️ 🌊 🗺️</div>
+                    <strong>Your journey, your way.</strong>
+                    <small>
+                        Smart itineraries, budget-friendly travel ideas
+                        and inspiration for your next escape.
+                    </small>
+                </div>
+            </div>
+
+            <div class="panel-footer">
+                © 2026 TripMeta AI · Made for curious travellers
+            </div>
+        </section>
+
+        <!-- RIGHT CREATE ACCOUNT FORM -->
+        <section class="form-panel">
+
+            <a class="mobile-brand" href="./index.html">
+                <div class="brand-icon">✈</div>
+                <div>TripMeta <span>AI</span></div>
+            </a>
+
+            <div class="form-heading">
+                <h2>Create your account</h2>
+                <p>Join TripMeta AI and start planning your next adventure.</p>
+            </div>
+
+            <form id="signupForm">
+
+                <div class="form-group">
+                    <label for="name">Full name</label>
+                    <div class="input-wrap">
+                        <span class="input-icon">👤</span>
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="Enter your full name"
+                            autocomplete="name"
+                            minlength="2"
+                            maxlength="100"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email address</label>
+                    <div class="input-wrap">
+                        <span class="input-icon">✉</span>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="you@example.com"
+                            autocomplete="email"
+                            maxlength="254"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone number</label>
+                    <div class="input-wrap">
+                        <span class="input-icon">📱</span>
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            placeholder="10-digit mobile number"
+                            autocomplete="tel-national"
+                            inputmode="numeric"
+                            pattern="[0-9]{10}"
+                            minlength="10"
+                            maxlength="10"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-wrap">
+                        <span class="input-icon">🔒</span>
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Create a strong password"
+                            autocomplete="new-password"
+                            minlength="8"
+                            maxlength="128"
+                            required
+                        >
+                        <button
+                            class="toggle-password"
+                            type="button"
+                            data-target="password"
+                            aria-label="Show password"
+                        >Show</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm password</label>
+                    <div class="input-wrap">
+                        <span class="input-icon">🔐</span>
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            name="confirmPassword"
+                            placeholder="Enter your password again"
+                            autocomplete="new-password"
+                            minlength="8"
+                            maxlength="128"
+                            required
+                        >
+                        <button
+                            class="toggle-password"
+                            type="button"
+                            data-target="confirmPassword"
+                            aria-label="Show confirmation password"
+                        >Show</button>
+                    </div>
+                </div>
+
+                <label class="form-options">
+                    <input type="checkbox" id="terms" required>
+                    <span>
+                        I agree to the
+                        <a href="#" id="termsLink">Terms &amp; Conditions</a>
+                        and understand the privacy practices of TripMeta AI.
+                    </span>
+                </label>
+
+                <button class="submit-btn" id="submitButton" type="submit">
+                    Create My Account →
+                </button>
+
+                <div
+                    class="message"
+                    id="message"
+                    role="status"
+                    aria-live="polite"
+                ></div>
+
+            </form>
+
+            <div class="divider">ALREADY A MEMBER?</div>
+
+            <p class="login-link">
+                Have an account?
+                <a href="./login.html">Sign in</a>
+            </p>
+
+            <p class="security-note">
+                🔒 Your password is sent to the backend over your local connection.
+                It is never saved in browser local storage by this page.
+            </p>
+
+        </section>
+    </main>
+
+    <!-- Keep JavaScript in the separate file only -->
+    <script src="./signup.js"></script>
+    <script src="./developer-profile.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,3540 @@
+/* =========================================
+   DESTINATION BANNER
+========================================================= */
+
+.destination-banner {
+    position: relative;
+
+    width: 100%;
+    height: 350px;
+
+    overflow: hidden;
+
+    border-radius: 25px;
+
+    margin-bottom: 28px;
+
+    background: #cbd5e1;
+
+    box-shadow:
+        0 20px 50px
+        rgba(15, 23, 42, 0.15);
+}
+
+
+.destination-banner img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+
+    transition:
+        transform 0.7s ease;
+}
+
+
+.destination-banner:hover img {
+    transform: scale(1.05);
+}
+
+
+.destination-overlay {
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 20px;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(15, 23, 42, 0.05),
+            rgba(15, 23, 42, 0.82)
+        );
+}
+
+
+.destination-overlay span {
+    display: inline-block;
+
+    padding: 8px 16px;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(79, 70, 229, 0.85),
+            rgba(6, 182, 212, 0.85)
+        );
+
+    border:
+        1px solid rgba(255, 255, 255, 0.3);
+
+    border-radius: 50px;
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 13px;
+}
+
+
+.destination-overlay h2 {
+    color: white !important;
+
+    font-family: "Poppins", sans-serif;
+
+    font-size:
+        clamp(40px, 7vw, 70px);
+
+    line-height: 1;
+
+    margin: 0 !important;
+
+    text-shadow:
+        0 5px 20px rgba(0, 0, 0, 0.4);
+}
+
+
+.destination-overlay p {
+    color:
+        rgba(255, 255, 255, 0.9) !important;
+
+    margin-top: 13px !important;
+
+    font-size: 15px;
+}
+
+
+/* =========================================================
+   MAP CARD
+========================================================= */
+
+.map-card {
+    padding: 28px;
+
+    margin-bottom: 25px;
+
+    background: white;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 22px;
+
+    box-shadow: var(--shadow);
+}
+
+
+.map-container {
+    width: 100%;
+    height: 430px;
+
+    margin-top: 20px;
+
+    overflow: hidden;
+
+    border-radius: 17px;
+
+    border:
+        1px solid var(--border);
+
+    background: #e2e8f0;
+}
+
+
+#tripMap {
+    width: 100%;
+    height: 100%;
+}
+
+
+.map-info {
+    display: flex;
+
+    gap: 15px;
+
+    margin-top: 15px;
+}
+
+
+.location-box {
+    position: relative;
+
+    flex: 1;
+
+    padding: 17px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f8fafc,
+            #ffffff
+        );
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 14px;
+
+    overflow: hidden;
+}
+
+
+.location-box::before {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 0;
+    bottom: 0;
+
+    width: 4px;
+
+    background:
+        linear-gradient(
+            180deg,
+            var(--primary),
+            var(--secondary)
+        );
+}
+
+
+.location-box small {
+    display: block;
+
+    color: var(--muted);
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+    text-transform: uppercase;
+}
+
+
+.location-box strong {
+    display: block;
+
+    margin-top: 4px;
+
+    color: var(--dark);
+
+    font-size: 16px;
+}
+
+
+/* =========================================================
+   ITINERARY / RESULT CARDS
+========================================================= */
+
+.itinerary-card,
+.day-card {
+    padding: 22px;
+
+    margin-bottom: 16px;
+
+    background: white;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 8px 25px
+        rgba(15, 23, 42, 0.06);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+
+.itinerary-card:hover,
+.day-card:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 14px 30px
+        rgba(15, 23, 42, 0.09);
+}
+
+
+.itinerary-card h3,
+.day-card h3 {
+    color: var(--primary);
+
+    font-family: "Poppins", sans-serif;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+footer {
+    margin-top: 50px;
+
+    padding: 45px 20px;
+
+    text-align: center;
+
+    color: #cbd5e1;
+
+    background:
+        linear-gradient(
+            135deg,
+            #0f172a,
+            #1e1b4b
+        );
+}
+
+
+.footer-logo {
+    color: white;
+
+    font-family: "Poppins", sans-serif;
+
+    font-size: 22px;
+    font-weight: 800;
+
+    margin-bottom: 8px;
+}
+
+
+footer p {
+    color: #94a3b8;
+
+    font-size: 14px;
+}
+
+
+footer .copyright {
+    margin-top: 15px;
+
+    color: #64748b;
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   LOGIN PAGE
+========================================================= */
+
+.login-page {
+    min-height: 100vh;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 30px 20px;
+
+    background:
+        radial-gradient(
+            circle at 10% 20%,
+            rgba(79, 70, 229, 0.20),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 90% 80%,
+            rgba(6, 182, 212, 0.18),
+            transparent 30%
+        ),
+        linear-gradient(
+            135deg,
+            #eef2ff,
+            #f8fafc,
+            #ecfeff
+        );
+}
+
+
+/* =========================================================
+   LOGIN CONTAINER
+========================================================= */
+
+.login-container {
+    position: relative;
+
+    width: min(1080px, 100%);
+
+    min-height: 650px;
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    overflow: hidden;
+
+    background:
+        rgba(255, 255, 255, 0.97);
+
+    border:
+        1px solid rgba(226, 232, 240, 0.8);
+
+    border-radius: 32px;
+
+    box-shadow:
+        0 35px 90px
+        rgba(15, 23, 42, 0.18);
+}
+
+
+/* =========================================================
+   LOGIN LEFT VISUAL
+========================================================= */
+
+.login-visual {
+    position: relative;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    padding: 60px;
+
+    overflow: hidden;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            145deg,
+            #312e81 0%,
+            #4f46e5 38%,
+            #7c3aed 68%,
+            #0891b2 100%
+        );
+}
+
+
+.login-visual::before {
+    content: "";
+
+    position: absolute;
+
+    width: 500px;
+    height: 500px;
+
+    border-radius: 50%;
+
+    top: -250px;
+    left: -220px;
+
+    background:
+        rgba(255, 255, 255, 0.08);
+
+    animation:
+        loginCircle 8s ease-in-out infinite;
+}
+
+
+.login-visual::after {
+    content: "";
+
+    position: absolute;
+
+    width: 400px;
+    height: 400px;
+
+    border-radius: 50%;
+
+    right: -180px;
+    bottom: -200px;
+
+    background:
+        rgba(255, 255, 255, 0.08);
+
+    animation:
+        loginCircle 10s ease-in-out infinite reverse;
+}
+
+
+@keyframes loginCircle {
+
+    0%,
+    100% {
+        transform: translate(0, 0);
+    }
+
+    50% {
+        transform: translate(20px, -15px);
+    }
+}
+
+
+/* =========================================================
+   LOGIN ORBS
+========================================================= */
+
+.login-orb {
+    position: absolute;
+
+    border-radius: 50%;
+
+    background:
+        rgba(255, 255, 255, 0.08);
+
+    filter: blur(1px);
+
+    animation:
+        loginFloat 6s ease-in-out infinite;
+}
+
+
+.login-orb-one {
+    width: 90px;
+    height: 90px;
+
+    right: 70px;
+    top: 80px;
+}
+
+
+.login-orb-two {
+    width: 55px;
+    height: 55px;
+
+    left: 60px;
+    bottom: 100px;
+
+    animation-delay: 1.5s;
+}
+
+
+@keyframes loginFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-18px);
+    }
+}
+
+
+/* =========================================================
+   LOGIN LOGO
+========================================================= */
+
+.login-logo {
+    position: relative;
+
+    z-index: 5;
+
+    margin-bottom: 55px;
+
+    font-family: "Poppins", sans-serif;
+
+    font-size: 26px;
+    font-weight: 800;
+}
+
+
+.login-logo span {
+    color: #67e8f9;
+}
+
+
+/* =========================================================
+   LOGIN TAG
+========================================================= */
+
+.login-tag {
+    position: relative;
+
+    z-index: 5;
+
+    width: fit-content;
+
+    padding: 9px 16px;
+
+    margin-bottom: 22px;
+
+    border:
+        1px solid rgba(255, 255, 255, 0.25);
+
+    border-radius: 50px;
+
+    background:
+        rgba(255, 255, 255, 0.12);
+
+    backdrop-filter: blur(12px);
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: 1.7px;
+}
+
+
+/* =========================================================
+   LOGIN VISUAL HEADING
+========================================================= */
+
+.login-visual h1 {
+    position: relative;
+
+    z-index: 5;
+
+    max-width: 450px;
+
+    font-family: "Poppins", sans-serif;
+
+    font-size:
+        clamp(36px, 4vw, 55px);
+
+    line-height: 1.08;
+
+    letter-spacing: -1.7px;
+
+    margin-bottom: 22px;
+}
+
+
+.login-visual h1 span {
+    display: block;
+
+    background:
+        linear-gradient(
+            90deg,
+            #67e8f9,
+            #c4b5fd,
+            #ddd6fe
+        );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+}
+
+
+.login-visual > p {
+    position: relative;
+
+    z-index: 5;
+
+    max-width: 430px;
+
+    color:
+        rgba(255, 255, 255, 0.78);
+
+    font-size: 14px;
+
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   LOGIN STATS
+========================================================= */
+
+.login-stats {
+    position: relative;
+
+    z-index: 5;
+
+    display: flex;
+
+    gap: 12px;
+
+    margin-top: 35px;
+}
+
+
+.login-stat {
+    min-width: 105px;
+
+    padding: 13px;
+
+    background:
+        rgba(255, 255, 255, 0.10);
+
+    border:
+        1px solid rgba(255, 255, 255, 0.15);
+
+    border-radius: 14px;
+
+    backdrop-filter: blur(10px);
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease;
+}
+
+
+.login-stat:hover {
+    transform: translateY(-4px);
+
+    background:
+        rgba(255, 255, 255, 0.16);
+}
+
+
+.login-stat strong {
+    display: block;
+
+    color: white;
+
+    font-family: "Poppins", sans-serif;
+
+    font-size: 17px;
+}
+
+
+.login-stat span {
+    display: block;
+
+    margin-top: 2px;
+
+    color:
+        rgba(255, 255, 255, 0.65);
+
+    font-size: 9px;
+}
+
+
+/* =========================================================
+   FLOATING CARDS
+========================================================= */
+
+.floating-card {
+    position: absolute;
+
+    z-index: 10;
+
+    padding: 11px 16px;
+
+    color: white;
+
+    background:
+        rgba(255, 255, 255, 0.12);
+
+    border:
+        1px solid rgba(255, 255, 255, 0.22);
+
+    border-radius: 12px;
+
+    backdrop-filter: blur(14px);
+
+    box-shadow:
+        0 10px 30px
+        rgba(0, 0, 0, 0.12);
+
+    font-size: 11px;
+    font-weight: 700;
+
+    animation:
+        loginFloat 5s ease-in-out infinite;
+}
+
+
+.floating-card-one {
+    right: 35px;
+    top: 180px;
+}
+
+
+.floating-card-two {
+    right: 55px;
+    bottom: 80px;
+
+    animation-delay: 1s;
+}
+
+
+/* =========================================================
+   LOGIN RIGHT BOX
+========================================================= */
+
+.login-box {
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    padding: 55px 65px;
+
+    background:
+        rgba(255, 255, 255, 0.98);
+}
+
+
+/* =========================================================
+   MOBILE LOGIN LOGO
+========================================================= */
+
+.mobile-login-logo {
+    display: none;
+
+    color: var(--dark);
+
+    font-family: "Poppins", sans-serif;
+
+    font-size: 22px;
+    font-weight: 800;
+
+    margin-bottom: 25px;
+}
+
+
+.mobile-login-logo span {
+    color: var(--primary);
+}
+
+
+/* =========================================================
+   WELCOME ICON
+========================================================= */
+
+.welcome-icon {
+    width: 46px;
+    height: 46px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 13px;
+
+    border-radius: 14px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #eef2ff,
+            #ecfeff
+        );
+
+    box-shadow:
+        0 8px 20px
+        rgba(79, 70, 229, 0.08);
+
+    font-size: 22px;
+
+    animation:
+        welcomeFloat 3s ease-in-out infinite;
+}
+
+
+@keyframes welcomeFloat {
+
+    0%,
+    100% {
+        transform:
+            translateY(0)
+            rotate(0deg);
+    }
+
+    50% {
+        transform:
+            translateY(-4px)
+            rotate(3deg);
+    }
+}
+
+
+/* =========================================================
+   LOGIN HEADER
+========================================================= */
+
+.login-header {
+    margin-bottom: 25px;
+}
+
+
+.login-header h2 {
+    color: var(--dark);
+
+    font-family: "Poppins", sans-serif;
+
+    font-size: 30px;
+
+    line-height: 1.2;
+
+    margin-bottom: 5px;
+}
+
+
+.login-header p {
+    color: var(--muted);
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   LOGIN TABS
+========================================================= */
+
+.login-tabs {
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 5px;
+
+    padding: 5px;
+
+    margin-bottom: 23px;
+
+    background:
+        #f1f5f9;
+
+    border-radius: 12px;
+}
+
+
+.login-tab {
+    padding: 10px;
+
+    border: none;
+
+    border-radius: 9px;
+
+    background:
+        transparent;
+
+    color: var(--muted);
+
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        0.25s ease;
+}
+
+
+.login-tab:hover {
+    color: var(--primary);
+}
+
+
+.login-tab.active {
+    color: var(--primary);
+
+    background: white;
+
+    box-shadow:
+        0 3px 10px
+        rgba(15, 23, 42, 0.08);
+}
+
+
+/* =========================================================
+   LOGIN FORM
+========================================================= */
+
+#loginForm {
+    width: 100%;
+}
+
+
+.login-field {
+    margin-bottom: 18px;
+}
+
+
+.login-field label {
+    display: block;
+
+    color: var(--dark-2);
+
+    font-size: 12px;
+    font-weight: 700;
+
+    margin-bottom: 7px;
+}
+
+
+.password-label {
+    display: flex !important;
+
+    align-items: center;
+
+    justify-content: space-between;
+}
+
+
+/* =========================================================
+   FORGOT PASSWORD
+========================================================= */
+
+.forgot-password {
+    color: var(--primary);
+
+    font-size: 11px;
+    font-weight: 700;
+
+    transition:
+        color 0.2s ease;
+}
+
+
+.forgot-password:hover {
+    color: var(--purple);
+}
+
+
+/* =========================================================
+   INPUT WRAPPER
+========================================================= */
+
+.input-wrapper {
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+}
+
+
+.input-icon {
+    position: absolute;
+
+    left: 14px;
+
+    z-index: 2;
+
+    font-size: 15px;
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   LOGIN INPUT
+========================================================= */
+
+.login-input {
+    width: 100%;
+
+    padding: 13px 45px;
+
+    color: var(--dark);
+
+    background:
+        #ffffff;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 11px;
+
+    font-size: 13px;
+
+    outline: none;
+
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.2s ease;
+}
+
+
+.login-input::placeholder {
+    color: #94a3b8;
+}
+
+
+.login-input:hover {
+    border-color: #c7d2fe;
+}
+
+
+.login-input:focus {
+    border-color: var(--primary);
+
+    box-shadow:
+        0 0 0 4px
+        rgba(79, 70, 229, 0.09);
+
+    transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   PHONE INPUT
+========================================================= */
+
+.phone-wrapper {
+    display: flex;
+
+    align-items: center;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 11px;
+
+    overflow: hidden;
+
+    transition:
+        0.25s ease;
+}
+
+
+.phone-wrapper:focus-within {
+    border-color: var(--primary);
+
+    box-shadow:
+        0 0 0 4px
+        rgba(79, 70, 229, 0.09);
+}
+
+
+.country-code {
+    padding-left: 14px;
+
+    color: var(--dark-2);
+
+    font-size: 13px;
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+
+.phone-input {
+    border: none;
+
+    box-shadow: none !important;
+
+    padding-left: 10px;
+
+    transform: none !important;
+}
+
+
+.phone-input:focus {
+    border: none;
+
+    box-shadow: none !important;
+}
+
+
+/* =========================================================
+   PASSWORD TOGGLE
+========================================================= */
+
+.password-toggle {
+    position: absolute;
+
+    right: 11px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 30px;
+    height: 30px;
+
+    border: none;
+
+    background:
+        transparent;
+
+    cursor: pointer;
+
+    font-size: 14px;
+
+    border-radius: 7px;
+
+    transition:
+        background 0.2s ease;
+}
+
+
+.password-toggle:hover {
+    background:
+        #f1f5f9;
+}
+
+
+/* =========================================================
+   REMEMBER ME
+========================================================= */
+
+.remember-row {
+    display: flex;
+
+    align-items: center;
+
+    margin: 1px 0 20px;
+}
+
+
+.remember {
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    color: var(--muted);
+
+    font-size: 11px;
+
+    cursor: pointer;
+}
+
+
+.remember input {
+    width: 14px;
+    height: 14px;
+
+    accent-color: var(--primary);
+
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   LOGIN BUTTON
+========================================================= */
+
+.login-button {
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 14px 18px;
+
+    border: none;
+
+    border-radius: 11px;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            135deg,
+            #4f46e5,
+            #7c3aed,
+            #06b6d4
+        );
+
+    font-size: 13px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 10px 25px
+        rgba(79, 70, 229, 0.25);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+
+.login-button:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 15px 32px
+        rgba(79, 70, 229, 0.34);
+}
+
+
+.login-button:active {
+    transform: translateY(0);
+}
+
+
+.login-button:disabled {
+    opacity: 0.7;
+
+    cursor: not-allowed;
+
+    transform: none;
+}
+
+
+/* =========================================================
+   LOGIN DIVIDER
+========================================================= */
+
+.login-divider {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin: 22px 0;
+
+    color: #94a3b8;
+
+    font-size: 9px;
+    font-weight: 700;
+
+    letter-spacing: 0.5px;
+}
+
+
+.login-divider::before,
+.login-divider::after {
+    content: "";
+
+    flex: 1;
+
+    height: 1px;
+
+    background:
+        var(--border);
+}
+
+
+/* =========================================================
+   GOOGLE BUTTON
+========================================================= */
+
+.google-button {
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    padding: 12px 18px;
+
+    color: var(--dark-2);
+
+    background:
+        white;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 11px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        0.25s ease;
+}
+
+
+.google-button:hover {
+    background:
+        #f8fafc;
+
+    border-color:
+        #cbd5e1;
+
+    transform:
+        translateY(-1px);
+
+    box-shadow:
+        0 6px 18px
+        rgba(15, 23, 42, 0.06);
+}
+
+
+.google-icon {
+    width: 23px;
+    height: 23px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    color: #4285f4;
+
+    background:
+        #f1f5f9;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 14px;
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   SIGN UP
+========================================================= */
+
+.signup-text {
+    margin-top: 20px;
+
+    text-align: center;
+
+    color: var(--muted);
+
+    font-size: 11px;
+}
+
+
+.signup-text a {
+    color: var(--primary);
+
+    font-weight: 800;
+
+    transition:
+        color 0.2s ease;
+}
+
+
+.signup-text a:hover {
+    color: var(--purple);
+}
+
+
+/* =========================================================
+   BACK HOME
+========================================================= */
+
+.back-home {
+    display: block;
+
+    margin-top: 14px;
+
+    text-align: center;
+
+    color: #94a3b8;
+
+    font-size: 10px;
+    font-weight: 600;
+
+    transition:
+        color 0.2s ease;
+}
+
+
+.back-home:hover {
+    color: var(--primary);
+}
+
+
+/* =========================================================
+   SIGNUP PAGE
+========================================================= */
+
+/*
+   Signup page uses the same login classes,
+   so no separate layout is required.
+*/
+
+#signupForm {
+    width: 100%;
+}
+
+
+#signupForm .login-field {
+    margin-bottom: 14px;
+}
+
+
+#signupForm .login-button {
+    margin-top: 5px;
+}
+
+
+/* =========================================================
+   ERROR / SUCCESS HELPERS
+========================================================= */
+
+.auth-error {
+    padding: 10px 13px;
+
+    margin-bottom: 15px;
+
+    border-radius: 10px;
+
+    color: #b91c1c;
+
+    background: #fee2e2;
+
+    border:
+        1px solid #fecaca;
+
+    font-size: 12px;
+}
+
+
+.auth-success {
+    padding: 10px 13px;
+
+    margin-bottom: 15px;
+
+    border-radius: 10px;
+
+    color: #047857;
+
+    background: #d1fae5;
+
+    border:
+        1px solid #a7f3d0;
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   LOADING
+========================================================= */
+
+.loading {
+    opacity: 0.7;
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   LOGIN RESPONSIVE
+========================================================= */
+
+@media (max-width: 850px) {
+
+    .feature-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+
+    .hero {
+        min-height: 580px;
+    }
+
+
+    .planner-section,
+    .features-section,
+    .result-section {
+        padding: 65px 0;
+    }
+
+
+    /* Login */
+
+    .login-container {
+        grid-template-columns: 1fr;
+
+        max-width: 560px;
+
+        min-height: auto;
+    }
+
+
+    .login-visual {
+        display: none;
+    }
+
+
+    .login-box {
+        padding: 45px;
+    }
+
+
+    .mobile-login-logo {
+        display: block;
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE 650
+========================================================= */
+
+@media (max-width: 650px) {
+
+
+    /* Navbar */
+
+    .navbar {
+        height: 65px;
+
+        padding: 0 5%;
+    }
+
+
+    .logo {
+        font-size: 19px;
+    }
+
+
+    .nav-links {
+        gap: 14px;
+    }
+
+
+    .nav-links > a {
+        font-size: 11px;
+    }
+
+
+    .login-nav-btn {
+        padding: 7px 12px !important;
+    }
+
+
+    /* User */
+
+    .user-menu {
+        gap: 7px;
+    }
+
+
+    .user-name {
+        display: none;
+    }
+
+
+    .user-avatar {
+        width: 34px;
+        height: 34px;
+
+        font-size: 13px;
+    }
+
+
+    .logout-button {
+        padding: 7px 10px;
+
+        font-size: 10px;
+    }
+
+
+    /* Hero */
+
+    .hero {
+        min-height: 540px;
+
+        padding: 70px 18px;
+    }
+
+
+    .hero h1 {
+        font-size: 42px;
+
+        letter-spacing: -1.5px;
+    }
+
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+
+    /* Planner */
+
+    .planner-section,
+    .features-section,
+    .result-section {
+        width: 90%;
+
+        padding: 55px 0;
+    }
+
+
+    #tripForm {
+        grid-template-columns: 1fr;
+
+        padding: 22px;
+
+        border-radius: 20px;
+    }
+
+
+    #tripForm button {
+        grid-column: auto;
+    }
+
+
+    /* Features */
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    /* Destination */
+
+    .destination-banner {
+        height: 250px;
+
+        border-radius: 19px;
+    }
+
+
+    .destination-overlay h2 {
+        font-size: 38px;
+    }
+
+
+    .destination-overlay p {
+        font-size: 13px;
+    }
+
+
+    /* Map */
+
+    .map-card {
+        padding: 18px;
+
+        border-radius: 19px;
+    }
+
+
+    .map-container {
+        height: 330px;
+
+        border-radius: 14px;
+    }
+
+
+    .map-info {
+        flex-direction: column;
+    }
+
+
+    /* Login */
+
+    .login-page {
+        padding: 15px;
+    }
+
+
+    .login-container {
+        border-radius: 22px;
+    }
+
+
+    .login-box {
+        padding: 32px 22px;
+    }
+
+
+    .login-header h2 {
+        font-size: 27px;
+    }
+
+
+    .login-stats {
+        flex-direction: column;
+    }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 400px) {
+
+
+    .navbar {
+        padding: 0 4%;
+    }
+
+
+    .nav-links {
+        gap: 8px;
+    }
+
+
+    .nav-links > a {
+        font-size: 10px;
+    }
+
+
+    .login-nav-btn {
+        padding: 6px 10px !important;
+
+        font-size: 10px !important;
+    }
+
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+
+    .hero-tag {
+        font-size: 9px;
+    }
+
+
+    .destination-banner {
+        height: 220px;
+    }
+
+
+    .destination-overlay h2 {
+        font-size: 32px;
+    }
+
+
+    .map-container {
+        height: 290px;
+    }
+
+
+    /* Login */
+
+    .login-box {
+        padding: 28px 18px;
+    }
+
+
+    .login-header h2 {
+        font-size: 24px;
+    }
+
+
+    .login-tab {
+        font-size: 11px;
+    }
+
+
+    .google-button {
+        font-size: 11px;
+    }
+
+
+    .user-avatar {
+        width: 31px;
+        height: 31px;
+    }
+
+
+    .logout-button {
+        padding: 6px 8px;
+
+        font-size: 9px;
+    }
+
+}
+
+
+/* =========================================================
+   SCROLLBAR
+========================================================= */
+
+::-webkit-scrollbar {
+    width: 9px;
+}
+
+
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+
+::-webkit-scrollbar-thumb {
+    background:
+        linear-gradient(
+            var(--primary),
+            var(--secondary)
+        );
+
+    border-radius: 10px;
+}
+
+
+/* =========================================================
+    SELECTION
+========================================================= */
+
+::selection {
+    color: white;
+
+    background: var(--primary);
+}
+
+/* =========================================================
+   TRIPMETA PREMIUM COLOR-GRADE OVERRIDE
+   Paste/keep this section at the END of style.css
+   ========================================================= */
+
+/* ---------- PREMIUM COLOR SYSTEM ---------- */
+
+:root {
+    --primary: #6d5dfc;
+    --primary-dark: #5146d8;
+    --secondary: #00c2ff;
+    --purple: #9b5cff;
+    --pink: #ff5fa2;
+    --success: #10b981;
+
+    --dark: #11152b;
+    --dark-2: #2a3154;
+    --muted: #6f7897;
+
+    --border: rgba(109, 93, 252, 0.14);
+    --glass: rgba(255, 255, 255, 0.72);
+
+    --shadow:
+        0 18px 55px rgba(38, 31, 92, 0.12);
+
+    --shadow-hover:
+        0 25px 70px rgba(38, 31, 92, 0.20);
+}
+
+
+/* ---------- GLOBAL PAGE ---------- */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background:
+        radial-gradient(
+            circle at 8% 5%,
+            rgba(109, 93, 252, 0.10),
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 92% 18%,
+            rgba(0, 194, 255, 0.09),
+            transparent 25%
+        ),
+        linear-gradient(
+            135deg,
+            #f8f9ff 0%,
+            #f4f7ff 45%,
+            #eefcff 100%
+        );
+
+    color: var(--dark);
+}
+
+
+/* ---------- NAVBAR ---------- */
+
+.navbar {
+    background:
+        rgba(255, 255, 255, 0.78) !important;
+
+    border-bottom:
+        1px solid rgba(109, 93, 252, 0.10);
+
+    box-shadow:
+        0 8px 30px rgba(38, 31, 92, 0.07);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.logo {
+    background:
+        linear-gradient(
+            90deg,
+            #5146d8,
+            #8b5cf6,
+            #00aeea
+        );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.nav-links > a:hover {
+    color: var(--primary) !important;
+}
+
+
+/* ---------- HERO ---------- */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 15% 25%,
+            rgba(0, 194, 255, 0.28),
+            transparent 25%
+        ),
+        radial-gradient(
+            circle at 85% 20%,
+            rgba(255, 95, 162, 0.22),
+            transparent 25%
+        ),
+        linear-gradient(
+            135deg,
+            #211b5e 0%,
+            #5146d8 38%,
+            #7c4dff 67%,
+            #009fd0 100%
+        ) !important;
+}
+
+.hero::before,
+.hero::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.hero::before {
+    width: 420px;
+    height: 420px;
+    top: -220px;
+    right: -100px;
+    background: rgba(255,255,255,0.08);
+    filter: blur(2px);
+}
+
+.hero::after {
+    width: 280px;
+    height: 280px;
+    bottom: -170px;
+    left: -80px;
+    background: rgba(0,194,255,0.12);
+    filter: blur(2px);
+}
+
+.hero h1 {
+    text-shadow:
+        0 10px 35px rgba(0, 0, 0, 0.20);
+}
+
+.hero-tag {
+    background:
+        rgba(255,255,255,0.12) !important;
+
+    border:
+        1px solid rgba(255,255,255,0.24) !important;
+
+    box-shadow:
+        0 8px 25px rgba(0,0,0,0.08);
+}
+
+.hero-description {
+    color:
+        rgba(255,255,255,0.86) !important;
+}
+
+
+/* ---------- PLANNER FORM ---------- */
+
+#tripForm {
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.96),
+            rgba(247,249,255,0.92)
+        ) !important;
+
+    border:
+        1px solid rgba(109,93,252,0.13) !important;
+
+    box-shadow:
+        0 25px 70px rgba(38,31,92,0.13) !important;
+
+    backdrop-filter: blur(18px);
+}
+
+#tripForm input,
+#tripForm select {
+    background: #ffffff !important;
+    border:
+        1px solid rgba(109,93,252,0.14) !important;
+
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.2s ease;
+}
+
+#tripForm input:focus,
+#tripForm select:focus {
+    border-color: var(--primary) !important;
+
+    box-shadow:
+        0 0 0 4px rgba(109,93,252,0.10),
+        0 8px 25px rgba(109,93,252,0.08);
+
+    transform: translateY(-1px);
+}
+
+#tripForm button {
+    border: none !important;
+
+    background:
+        linear-gradient(
+            135deg,
+            #5b4df5,
+            #7c4dff 45%,
+            #00b8ee
+        ) !important;
+
+    box-shadow:
+        0 12px 30px rgba(91,77,245,0.28) !important;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        filter 0.25s ease;
+}
+
+#tripForm button:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.05);
+
+    box-shadow:
+        0 18px 38px rgba(91,77,245,0.36) !important;
+}
+
+
+/* ---------- SECTION HEADINGS ---------- */
+
+.planner-section h2,
+.features-section h2,
+.result-section h2 {
+    color: var(--dark);
+}
+
+.section-subtitle,
+.features-section p {
+    color: var(--muted);
+}
+
+
+/* ---------- FEATURE CARDS ---------- */
+
+.feature-card {
+    position: relative;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.96),
+            rgba(248,249,255,0.92)
+        ) !important;
+
+    border:
+        1px solid rgba(109,93,252,0.12) !important;
+
+    border-radius: 22px !important;
+
+    box-shadow:
+        0 12px 35px rgba(38,31,92,0.07) !important;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.feature-card::before {
+    content: "";
+    position: absolute;
+
+    width: 150px;
+    height: 150px;
+
+    top: -90px;
+    right: -60px;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(109,93,252,0.14),
+            rgba(0,194,255,0.08)
+        );
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+
+    border-color:
+        rgba(109,93,252,0.25) !important;
+
+    box-shadow:
+        var(--shadow-hover) !important;
+}
+
+.feature-icon {
+    background:
+        linear-gradient(
+            135deg,
+            #eeeaff,
+            #e7faff
+        ) !important;
+
+    color: var(--primary);
+}
+
+
+/* ---------- RESULT CARDS ---------- */
+
+.result-card,
+.map-card,
+.itinerary-card,
+.day-card {
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.98),
+            rgba(249,250,255,0.96)
+        ) !important;
+
+    border:
+        1px solid rgba(109,93,252,0.12) !important;
+
+    box-shadow:
+        0 12px 35px rgba(38,31,92,0.07) !important;
+}
+
+.result-card:hover,
+.itinerary-card:hover,
+.day-card:hover {
+    border-color:
+        rgba(109,93,252,0.22) !important;
+
+    box-shadow:
+        var(--shadow-hover) !important;
+}
+
+
+/* ---------- RESULT HEADER ---------- */
+
+.trip-result-header {
+    position: relative;
+    overflow: hidden;
+
+    padding: 30px;
+
+    border-radius: 24px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #211b5e,
+            #5146d8 45%,
+            #009fd0
+        ) !important;
+
+    color: white;
+
+    box-shadow:
+        0 20px 55px rgba(38,31,92,0.18);
+}
+
+.trip-result-header::after {
+    content: "";
+    position: absolute;
+
+    width: 240px;
+    height: 240px;
+
+    right: -90px;
+    top: -120px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(255,255,255,0.09);
+}
+
+.trip-result-header h2,
+.trip-result-header p,
+.trip-result-header .result-label {
+    position: relative;
+    z-index: 2;
+}
+
+.result-label {
+    color:
+        #9ff5ff !important;
+
+    letter-spacing: 2px;
+    font-weight: 800;
+}
+
+
+/* ---------- OVERVIEW CARDS ---------- */
+
+.trip-overview {
+    gap: 16px;
+}
+
+.overview-card {
+    background:
+        rgba(255,255,255,0.92) !important;
+
+    border:
+        1px solid rgba(109,93,252,0.12) !important;
+
+    border-radius: 18px !important;
+
+    box-shadow:
+        0 10px 28px rgba(38,31,92,0.06);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.overview-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 18px 38px rgba(38,31,92,0.12);
+}
+
+.overview-card > span {
+    background:
+        linear-gradient(
+            135deg,
+            #eeeaff,
+            #e4faff
+        );
+
+    border-radius: 13px;
+}
+
+
+/* ---------- AI ITINERARY ---------- */
+
+.ai-result {
+    position: relative;
+    overflow: hidden;
+
+    border:
+        1px solid rgba(124,77,255,0.20) !important;
+
+    background:
+        linear-gradient(
+            145deg,
+            #ffffff 0%,
+            #faf7ff 52%,
+            #f2fcff 100%
+        ) !important;
+}
+
+.ai-result::before {
+    content: "";
+    position: absolute;
+
+    width: 260px;
+    height: 260px;
+
+    right: -120px;
+    top: -130px;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(124,77,255,0.13),
+            rgba(0,194,255,0.10)
+        );
+}
+
+.ai-content {
+    position: relative;
+    z-index: 2;
+
+    padding: 24px;
+
+    border-radius: 17px;
+
+    background:
+        rgba(255,255,255,0.78);
+
+    border:
+        1px solid rgba(109,93,252,0.10);
+
+    line-height: 1.85;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.8);
+}
+
+.ai-content h2,
+.ai-content h3,
+.ai-content h4 {
+    color: var(--primary);
+    margin-top: 18px;
+    margin-bottom: 9px;
+}
+
+.ai-content strong {
+    color: var(--dark);
+}
+
+.ai-content li {
+    margin: 7px 0;
+}
+
+
+/* ---------- DAY CARDS ---------- */
+
+.day-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.day-card::before {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 0;
+    bottom: 0;
+
+    width: 5px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #6d5dfc,
+            #00c2ff
+        );
+}
+
+.day-number {
+    display: inline-flex;
+
+    padding: 7px 12px;
+
+    border-radius: 999px;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            135deg,
+            #6d5dfc,
+            #00bde8
+        );
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+
+    box-shadow:
+        0 7px 18px rgba(109,93,252,0.20);
+}
+
+.day-budget {
+    display: inline-block;
+
+    margin-top: 12px;
+    padding: 8px 13px;
+
+    border-radius: 999px;
+
+    color: #047857;
+
+    background:
+        #ecfdf5;
+
+    border:
+        1px solid #bbf7d0;
+
+    font-weight: 800;
+}
+
+
+/* ---------- RECOMMENDATION CARDS ---------- */
+
+.recommendation-card {
+    background:
+        linear-gradient(
+            145deg,
+            #ffffff,
+            #f7f8ff
+        ) !important;
+
+    border:
+        1px solid rgba(109,93,252,0.11) !important;
+
+    border-radius: 17px !important;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.recommendation-card:hover {
+    transform: translateY(-5px);
+
+    border-color:
+        rgba(109,93,252,0.22) !important;
+
+    box-shadow:
+        0 18px 40px rgba(38,31,92,0.11);
+}
+
+.recommendation-icon {
+    background:
+        linear-gradient(
+            135deg,
+            #eeeaff,
+            #e5fbff
+        ) !important;
+
+    box-shadow:
+        0 8px 20px rgba(109,93,252,0.08);
+}
+
+
+/* ---------- TRANSPORT ---------- */
+
+.transport-box {
+    background:
+        linear-gradient(
+            135deg,
+            #f0edff,
+            #e9fbff
+        ) !important;
+
+    border:
+        1px solid rgba(109,93,252,0.12) !important;
+
+    color: var(--primary) !important;
+
+    border-radius: 15px !important;
+}
+
+
+/* ---------- TIPS ---------- */
+
+.tip-item {
+    background:
+        linear-gradient(
+            135deg,
+            #ffffff,
+            #f7f9ff
+        ) !important;
+
+    border:
+        1px solid rgba(109,93,252,0.10) !important;
+
+    border-radius: 14px !important;
+
+    transition:
+        transform 0.22s ease,
+        box-shadow 0.22s ease;
+}
+
+.tip-item:hover {
+    transform: translateX(5px);
+
+    box-shadow:
+        0 10px 25px rgba(38,31,92,0.08);
+}
+
+.tip-item > span {
+    background:
+        linear-gradient(
+            135deg,
+            #6d5dfc,
+            #00b8ee
+        ) !important;
+
+    color: white !important;
+}
+
+
+/* ---------- MAP ---------- */
+
+.map-card {
+    background:
+        linear-gradient(
+            145deg,
+            #ffffff,
+            #f8f9ff
+        ) !important;
+}
+
+.map-container {
+    border:
+        3px solid rgba(109,93,252,0.10) !important;
+
+    box-shadow:
+        0 12px 35px rgba(38,31,92,0.08);
+}
+
+
+/* ---------- LOCATION BOX ---------- */
+
+.location-box {
+    background:
+        linear-gradient(
+            135deg,
+            #ffffff,
+            #f7f9ff
+        ) !important;
+
+    border:
+        1px solid rgba(109,93,252,0.10) !important;
+
+    box-shadow:
+        0 8px 25px rgba(38,31,92,0.05);
+}
+
+
+/* ---------- DESTINATION BANNER ---------- */
+
+.destination-banner {
+    border:
+        1px solid rgba(255,255,255,0.22) !important;
+
+    box-shadow:
+        0 25px 65px rgba(38,31,92,0.18) !important;
+}
+
+.destination-overlay {
+    background:
+        linear-gradient(
+            180deg,
+            rgba(15,23,42,0.02),
+            rgba(20,16,55,0.86)
+        ) !important;
+}
+
+.destination-overlay span {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(109,93,252,0.92),
+            rgba(0,194,255,0.88)
+        ) !important;
+
+    box-shadow:
+        0 8px 25px rgba(0,0,0,0.16);
+}
+
+
+/* ---------- FOOTER ---------- */
+
+footer {
+    position: relative;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 15% 10%,
+            rgba(124,77,255,0.28),
+            transparent 25%
+        ),
+        radial-gradient(
+            circle at 85% 90%,
+            rgba(0,194,255,0.20),
+            transparent 25%
+        ),
+        linear-gradient(
+            135deg,
+            #11132f,
+            #1f1748,
+            #092f46
+        ) !important;
+}
+
+.footer-logo {
+    background:
+        linear-gradient(
+            90deg,
+            #ffffff,
+            #9ff5ff
+        );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+
+/* ---------- LOGIN PAGE ---------- */
+
+.login-page {
+    background:
+        radial-gradient(
+            circle at 10% 15%,
+            rgba(109,93,252,0.28),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 90% 85%,
+            rgba(0,194,255,0.20),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 70% 10%,
+            rgba(255,95,162,0.13),
+            transparent 25%
+        ),
+        linear-gradient(
+            135deg,
+            #eef0ff,
+            #f7f8ff 48%,
+            #eafcff
+        ) !important;
+}
+
+.login-container {
+    border:
+        1px solid rgba(109,93,252,0.15) !important;
+
+    box-shadow:
+        0 35px 100px rgba(38,31,92,0.20) !important;
+}
+
+.login-visual {
+    background:
+        radial-gradient(
+            circle at 20% 20%,
+            rgba(0,194,255,0.28),
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 85% 75%,
+            rgba(255,95,162,0.20),
+            transparent 25%
+        ),
+        linear-gradient(
+            145deg,
+            #241b62,
+            #5146d8 42%,
+            #7c3aed 70%,
+            #008fba
+        ) !important;
+}
+
+.login-button {
+    background:
+        linear-gradient(
+            135deg,
+            #5b4df5,
+            #7c3aed 48%,
+            #00b8ee
+        ) !important;
+
+    box-shadow:
+        0 12px 30px rgba(91,77,245,0.28) !important;
+}
+
+.login-input:focus {
+    border-color: var(--primary) !important;
+
+    box-shadow:
+        0 0 0 4px rgba(109,93,252,0.10) !important;
+}
+
+.login-tab.active {
+    color: var(--primary) !important;
+}
+
+
+/* ---------- SCROLLBAR ---------- */
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #eef1f8;
+}
+
+::-webkit-scrollbar-thumb {
+    background:
+        linear-gradient(
+            180deg,
+            #6d5dfc,
+            #00c2ff
+        );
+
+    border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background:
+        linear-gradient(
+            180deg,
+            #5146d8,
+            #009dcc
+        );
+}
+
+
+/* ---------- SELECTION ---------- */
+
+::selection {
+    color: white;
+    background: #6d5dfc;
+}
+
+
+/* ---------- ACCESSIBILITY / REDUCED MOTION ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+
+/* =========================================================
+   TRIPMETA FINAL UI / LAYOUT REPAIR
+   This section fixes alignment, centering and default-browser
+   styling visible when some HTML elements do not have classes.
+========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap');
+
+:root {
+    --tm-primary: #635bff;
+    --tm-primary-dark: #4f46e5;
+    --tm-purple: #8b5cf6;
+    --tm-cyan: #06b6d4;
+    --tm-pink: #ec4899;
+    --tm-text: #17203a;
+    --tm-muted: #64748b;
+    --tm-border: rgba(99, 91, 255, 0.14);
+    --tm-bg: #f6f8ff;
+    --tm-card: rgba(255,255,255,0.94);
+    --tm-shadow: 0 18px 50px rgba(45, 42, 110, 0.10);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100%;
+    min-height: 100%;
+    font-family: "Inter", Arial, sans-serif !important;
+    color: var(--tm-text);
+}
+
+body {
+    overflow-x: hidden;
+    background:
+        radial-gradient(circle at 5% 5%, rgba(99,91,255,.10), transparent 24%),
+        radial-gradient(circle at 95% 20%, rgba(6,182,212,.09), transparent 23%),
+        linear-gradient(135deg, #f8f9ff 0%, #f5f7ff 48%, #eefcff 100%);
+}
+
+a {
+    color: var(--tm-primary);
+    text-decoration: none;
+    transition: color .2s ease;
+}
+
+a:hover {
+    color: var(--tm-primary-dark);
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar,
+header,
+nav {
+    font-family: "Inter", Arial, sans-serif;
+}
+
+.navbar {
+    position: sticky !important;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    min-height: 72px;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    padding: 0 24px !important;
+    background: rgba(255,255,255,.82) !important;
+    border-bottom: 1px solid rgba(99,91,255,.10) !important;
+    box-shadow: 0 8px 28px rgba(45,42,110,.07) !important;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.navbar > *,
+.navbar .nav-container,
+.navbar .container {
+    width: min(1180px, 92%);
+}
+
+.navbar .nav-container,
+.navbar .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 auto;
+}
+
+.logo {
+    font-family: "Poppins", sans-serif !important;
+    font-weight: 800 !important;
+    font-size: 21px !important;
+    color: var(--tm-primary) !important;
+    background: linear-gradient(90deg, #4f46e5, #8b5cf6, #06b6d4);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.nav-links {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 28px !important;
+    margin-left: auto;
+}
+
+.nav-links a {
+    color: #475569 !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+}
+
+.nav-links a:hover {
+    color: var(--tm-primary) !important;
+}
+
+.login-nav-btn {
+    padding: 10px 18px !important;
+    color: white !important;
+    border-radius: 999px !important;
+    background: linear-gradient(135deg, #5b4df5, #8b5cf6, #06b6d4) !important;
+    box-shadow: 0 8px 22px rgba(99,91,255,.24);
+}
+
+/* If HTML uses plain nav/header without the .navbar class */
+body > header:not(.login-header) {
+    width: 100%;
+}
+
+/* ================= MAIN WIDTH / CENTER ================= */
+
+main {
+    width: 100%;
+    margin: 0 auto;
+}
+
+.planner-section,
+.features-section,
+.result-section {
+    width: min(1180px, 92%) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+.planner-section {
+    padding: 72px 0 !important;
+}
+
+.features-section {
+    padding: 72px 0 !important;
+}
+
+.result-section {
+    padding: 50px 0 80px !important;
+}
+
+.planner-section > *,
+.features-section > *,
+.result-section > * {
+    max-width: 100%;
+}
+
+/* ================= HERO ================= */
+
+.hero {
+    width: 100% !important;
+    min-height: 500px;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    text-align: center !important;
+    padding: 90px 20px !important;
+    color: white !important;
+    background:
+        radial-gradient(circle at 12% 25%, rgba(6,182,212,.30), transparent 25%),
+        radial-gradient(circle at 88% 20%, rgba(236,72,153,.22), transparent 23%),
+        linear-gradient(135deg, #17154b 0%, #4338ca 35%, #7c3aed 65%, #0891b2 100%) !important;
+}
+
+.hero > *,
+.hero .hero-content {
+    position: relative;
+    z-index: 2;
+    width: min(900px, 92%);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero h1 {
+    margin: 18px auto !important;
+    color: #fff !important;
+    font-family: "Poppins", sans-serif !important;
+    font-size: clamp(42px, 6vw, 72px) !important;
+    font-weight: 800 !important;
+    line-height: 1.08 !important;
+    letter-spacing: -2px;
+    text-shadow: 0 12px 35px rgba(0,0,0,.20);
+}
+
+.hero-description {
+    max-width: 760px;
+    margin: 0 auto 28px !important;
+    color: rgba(255,255,255,.90) !important;
+    font-size: 17px !important;
+    line-height: 1.7;
+}
+
+.hero-tag {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    color: #fff !important;
+    background: rgba(255,255,255,.13) !important;
+    border: 1px solid rgba(255,255,255,.25) !important;
+    backdrop-filter: blur(10px);
+}
+
+/* ================= SECTION TITLES ================= */
+
+.planner-section > h2,
+.features-section > h2,
+.result-section > h2 {
+    text-align: center !important;
+    color: var(--tm-text) !important;
+    font-family: "Poppins", sans-serif !important;
+    font-size: clamp(28px, 4vw, 42px) !important;
+    margin: 10px 0 12px !important;
+}
+
+.planner-section > p,
+.features-section > p,
+.section-subtitle {
+    max-width: 720px;
+    margin: 0 auto 34px !important;
+    text-align: center !important;
+    color: var(--tm-muted) !important;
+    line-height: 1.7;
+}
+
+.planner-section > .section-label,
+.features-section > .section-label,
+.result-section > .section-label {
+    display: block;
+    text-align: center !important;
+    color: var(--tm-primary) !important;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* ================= PLANNER FORM ================= */
+
+#tripForm {
+    width: 100% !important;
+    max-width: 980px !important;
+    margin: 30px auto 0 !important;
+    padding: 32px !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px !important;
+    align-items: end;
+    background: rgba(255,255,255,.92) !important;
+    border: 1px solid rgba(99,91,255,.14) !important;
+    border-radius: 26px !important;
+    box-shadow: 0 25px 70px rgba(45,42,110,.12) !important;
+    backdrop-filter: blur(16px);
+}
+
+#tripForm label {
+    display: flex !important;
+    flex-direction: column;
+    gap: 8px;
+    color: #334155 !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    line-height: 1.3;
+}
+
+#tripForm input,
+#tripForm select {
+    width: 100% !important;
+    min-height: 48px;
+    padding: 12px 15px !important;
+    color: #17203a !important;
+    background: #fff !important;
+    border: 1px solid #dbe2f0 !important;
+    border-radius: 13px !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+#tripForm input::placeholder {
+    color: #9aa5b8;
+}
+
+#tripForm input:focus,
+#tripForm select:focus {
+    border-color: var(--tm-primary) !important;
+    box-shadow: 0 0 0 4px rgba(99,91,255,.10) !important;
+}
+
+#tripForm button {
+    grid-column: 1 / -1;
+    width: min(360px, 100%);
+    min-height: 52px;
+    margin: 4px auto 0;
+    border: 0 !important;
+    border-radius: 14px !important;
+    color: #fff !important;
+    background: linear-gradient(135deg, #5146e5, #7c3aed 50%, #06b6d4) !important;
+    box-shadow: 0 14px 32px rgba(99,91,255,.28) !important;
+    font-weight: 800 !important;
+    cursor: pointer;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+#tripForm button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 38px rgba(99,91,255,.36) !important;
+}
+
+/* If form fields are wrapped */
+#tripForm .input-group,
+#tripForm .form-group,
+#tripForm .field {
+    width: 100%;
+}
+
+/* ================= FEATURE GRID ================= */
+
+.feature-grid {
+    width: 100%;
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px !important;
+    margin: 35px auto 0 !important;
+}
+
+.feature-card {
+    min-height: 210px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center !important;
+    padding: 30px 24px !important;
+    border-radius: 22px !important;
+    border: 1px solid rgba(99,91,255,.12) !important;
+    background: rgba(255,255,255,.94) !important;
+    box-shadow: 0 14px 35px rgba(45,42,110,.07) !important;
+}
+
+.feature-card h3 {
+    margin: 14px 0 10px !important;
+    color: var(--tm-text) !important;
+    font-family: "Poppins", sans-serif !important;
+    font-size: 18px !important;
+}
+
+.feature-card p {
+    margin: 0 !important;
+    color: var(--tm-muted) !important;
+    line-height: 1.65;
+    font-size: 14px !important;
+}
+
+.feature-icon {
+    width: 58px;
+    height: 58px;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    border-radius: 17px;
+    background: linear-gradient(135deg, #eeebff, #e4fbff) !important;
+    font-size: 26px;
+}
+
+/* ================= RESULT AREA ================= */
+
+.result-section {
+    text-align: left;
+}
+
+.result-card,
+.trip-overview,
+.destination-banner,
+.map-card {
+    width: 100%;
+    max-width: 1180px;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+.result-card {
+    margin-bottom: 22px !important;
+    padding: 28px !important;
+    border-radius: 22px !important;
+    background: rgba(255,255,255,.95) !important;
+    border: 1px solid rgba(99,91,255,.12) !important;
+    box-shadow: 0 14px 38px rgba(45,42,110,.07) !important;
+}
+
+.card-title {
+    display: flex !important;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.card-title h2 {
+    margin: 0 !important;
+    color: var(--tm-text) !important;
+    font-family: "Poppins", sans-serif !important;
+    font-size: 23px !important;
+}
+
+.card-title p {
+    margin: 4px 0 0 !important;
+    color: var(--tm-muted) !important;
+    font-size: 13px;
+}
+
+.card-icon {
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #eeebff, #e4fbff);
+}
+
+/* ================= TRIP OVERVIEW ================= */
+
+.trip-overview {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0,1fr));
+    gap: 16px !important;
+    margin: 22px auto !important;
+}
+
+.overview-card {
+    min-height: 105px;
+    display: flex !important;
+    align-items: center;
+    gap: 13px;
+    padding: 18px !important;
+    border-radius: 17px !important;
+    background: rgba(255,255,255,.95) !important;
+    border: 1px solid rgba(99,91,255,.11) !important;
+    box-shadow: 0 10px 28px rgba(45,42,110,.06);
+}
+
+.overview-card small {
+    display: block;
+    color: var(--tm-muted) !important;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.overview-card strong {
+    display: block;
+    margin-top: 4px;
+    color: var(--tm-text) !important;
+    font-size: 15px;
+}
+
+.overview-card > span {
+    width: 43px;
+    height: 43px;
+    flex: 0 0 43px;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ================= DESTINATION ================= */
+
+.destination-banner {
+    height: 330px !important;
+    margin: 25px auto 28px !important;
+    border-radius: 24px !important;
+}
+
+/* ================= AI ================= */
+
+.ai-result {
+    background: linear-gradient(145deg, #fff, #faf8ff 55%, #f1fcff) !important;
+}
+
+.ai-content {
+    color: #334155;
+    font-size: 15px;
+}
+
+.ai-content h2,
+.ai-content h3,
+.ai-content h4 {
+    color: var(--tm-primary) !important;
+}
+
+/* ================= RECOMMENDATIONS ================= */
+
+.recommendation-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    gap: 16px;
+}
+
+.recommendation-card {
+    padding: 22px !important;
+    text-align: center !important;
+}
+
+.recommendation-icon {
+    width: 54px;
+    height: 54px;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+    border-radius: 15px;
+}
+
+.recommendation-card h3 {
+    color: var(--tm-text) !important;
+    font-size: 15px !important;
+}
+
+.recommendation-card p {
+    color: var(--tm-muted) !important;
+}
+
+/* ================= TRANSPORT / TIPS ================= */
+
+.transport-box {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 58px;
+    padding: 15px 20px !important;
+    text-align: center;
+}
+
+.tips-list {
+    display: grid;
+    gap: 10px;
+}
+
+.tip-item {
+    display: flex !important;
+    align-items: center;
+    gap: 13px;
+    padding: 14px 16px !important;
+}
+
+.tip-item p {
+    margin: 0 !important;
+}
+
+/* ================= FOOTER ================= */
+
+footer {
+    width: 100%;
+    margin-top: 50px !important;
+    text-align: center !important;
+    padding: 55px 20px !important;
+    background: linear-gradient(135deg, #11143d, #24175a 50%, #063e54) !important;
+}
+
+.footer-logo {
+    font-size: 24px !important;
+}
+
+/* ================= LOGIN ================= */
+
+.login-page {
+    min-height: 100vh;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-container {
+    width: min(1050px, 92%) !important;
+    margin: auto !important;
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 950px) {
+    .feature-grid {
+        grid-template-columns: repeat(2, minmax(0,1fr)) !important;
+    }
+
+    .trip-overview {
+        grid-template-columns: repeat(2, minmax(0,1fr)) !important;
+    }
+
+    .recommendation-grid {
+        grid-template-columns: repeat(2, minmax(0,1fr)) !important;
+    }
+}
+
+@media (max-width: 700px) {
+    .navbar {
+        min-height: 64px;
+        padding: 0 15px !important;
+    }
+
+    .nav-links {
+        gap: 12px !important;
+    }
+
+    .nav-links a {
+        font-size: 11px !important;
+    }
+
+    .hero {
+        min-height: 480px;
+        padding: 70px 18px !important;
+    }
+
+    .hero h1 {
+        font-size: 39px !important;
+        letter-spacing: -1px;
+    }
+
+    .hero-description {
+        font-size: 14px !important;
+    }
+
+    .planner-section,
+    .features-section,
+    .result-section {
+        width: 92% !important;
+        padding: 55px 0 !important;
+    }
+
+    #tripForm {
+        grid-template-columns: 1fr !important;
+        padding: 22px !important;
+    }
+
+    #tripForm button {
+        grid-column: auto;
+        width: 100%;
+    }
+
+    .feature-grid,
+    .trip-overview,
+    .recommendation-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .result-card {
+        padding: 20px !important;
+    }
+
+    .destination-banner {
+        height: 250px !important;
+    }
+}
+
+@media (max-width: 450px) {
+    .logo {
+        font-size: 18px !important;
+    }
+
+    .nav-links {
+        gap: 8px !important;
+    }
+
+    .nav-links a {
+        font-size: 10px !important;
+    }
+
+    .hero h1 {
+        font-size: 33px !important;
+    }
+
+    .planner-section > h2,
+    .features-section > h2 {
+        font-size: 28px !important;
+    }
+}

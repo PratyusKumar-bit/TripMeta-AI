@@ -1,0 +1,26 @@
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+__pycache__/
+*.py[cod]
+*.so
+.venv/
+.venv-*/
+venv/
+env/
+*.db
+*.sqlite
+*.sqlite3
+node_modules/
+dist/
+build/
+.DS_Store
+.vscode/
+.idea/
+*.log
+
+backend/ .env
+
+.gitignore.backup

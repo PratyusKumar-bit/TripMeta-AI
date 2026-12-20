@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>
+    TripMeta AI - Smart Trip Planner
+</title>
+
+
+<!-- ============================= -->
+<!-- MAIN CSS -->
+<!-- ============================= -->
+
+<link
+    rel="stylesheet"
+    href="./style.css"
+>
+
+
+<!-- ============================= -->
+<!-- LEAFLET MAP CSS -->
+<!-- ============================= -->
+
+<link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIINfQ3dT5e8c6q5gQjKk0xQ6jQYf6Q5v5E="
+    crossorigin=""
+>
+```
+
+</head>
+
+<body>
+
+```
+<!-- ============================= -->
+<!-- NAVBAR -->
+<!-- ============================= -->
+
+<nav class="navbar">
+
+    <!-- LOGO -->
+
+    <div class="logo">
+
+        ✈️ TripMeta
+        <span>AI</span>
+
+    </div>
+
+
+    <!-- NAVIGATION -->
+
+    <div class="nav-links">
+
+        <a href="#planner">
+            Plan Trip
+        </a>
+
+
+        <a href="#features">
+            Features
+        </a>
+
+
+        <a href="#result">
+            My Plan
+        </a>
+
+
+        <!-- ============================= -->
+        <!-- AUTH AREA -->
+        <!-- ============================= -->
+
+        <div
+            id="authArea"
+            class="auth-area"
+        >
+
+            <!--
+                JavaScript will automatically
+                show Login or User + Logout
+            -->
+
+            <a
+                href="./login.html"
+                class="login-nav-btn"
+            >
+                Login
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+
+<!-- ============================= -->
+<!-- HERO SECTION -->
+<!-- ============================= -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+
+        <p class="hero-tag">
+
+            🤖 AI POWERED TRAVEL PLANNER
+
+        </p>
+
+
+        <h1>
+
+            Your Journey,
+
+            <span>
+                Perfectly Planned.
+            </span>
+
+        </h1>
+
+
+        <p class="hero-description">
+
+            Tell TripMeta where you want to go,
+            your budget, and how many days you have.
+
+            Our AI creates a personalized travel plan
+            specially for you.
+
+        </p>
+
+
+        <a
+            href="#planner"
+            class="hero-button"
+        >
+
+            Start Planning 🚀
+
+        </a>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- ============================= -->
+<!-- PLANNER SECTION -->
+<!-- ============================= -->
+
+<section
+    id="planner"
+    class="planner-section"
+>
+
+
+    <div class="section-heading">
+
+
+        <p>
+            PLAN YOUR JOURNEY
+        </p>
+
+
+        <h2>
+            Where are you going?
+        </h2>
+
+
+        <span>
+
+            Enter your trip details and
+            let AI do the planning.
+
+        </span>
+
+
+    </div>
+
+
+
+    <!-- ============================= -->
+    <!-- TRIP FORM -->
+    <!-- ============================= -->
+
+    <form id="tripForm">
+
+
+        <!-- FROM -->
+
+        <div class="input-group">
+
+            <label for="from">
+
+                📍 Starting Location
+
+            </label>
+
+
+            <input
+                type="text"
+                id="from"
+                placeholder="e.g. Purnea"
+                autocomplete="off"
+                required
+            >
+
+        </div>
+
+
+
+        <!-- DESTINATION -->
+
+        <div class="input-group">
+
+            <label for="destination">
+
+                🏔️ Destination
+
+            </label>
+
+
+            <input
+                type="text"
+                id="destination"
+                placeholder="e.g. Darjeeling"
+                autocomplete="off"
+                required
+            >
+
+        </div>
+
+
+
+        <!-- BUDGET -->
+
+        <div class="input-group">
+
+            <label for="budget">
+
+                💰 Total Budget
+
+            </label>
+
+
+            <input
+                type="number"
+                id="budget"
+                placeholder="₹ 15000"
+                min="1"
+                required
+            >
+
+        </div>
+
+
+
+        <!-- DAYS -->
+
+        <div class="input-group">
+
+            <label for="days">
+
+                📅 Number of Days
+
+            </label>
+
+
+            <input
+                type="number"
+                id="days"
+                placeholder="e.g. 4"
+                min="1"
+                required
+            >
+
+        </div>
+
+
+
+        <!-- TRAVELLERS -->
+
+        <div class="input-group">
+
+            <label for="travellers">
+
+                👥 Travellers
+
+            </label>
+
+
+            <input
+                type="number"
+                id="travellers"
+                placeholder="e.g. 2"
+                min="1"
+                required
+            >
+
+        </div>
+
+
+
+        <!-- BUTTON -->
+
+        <button
+            type="submit"
+        >
+
+            ✨ Generate My Trip
+
+        </button>
+
+
+    </form>
+
+</section>
+
+
+
+<!-- ============================= -->
+<!-- FEATURES -->
+<!-- ============================= -->
+
+<section
+    id="features"
+    class="features-section"
+>
+
+
+    <div class="section-heading">
+
+
+        <p>
+            WHY TRIPMETA?
+        </p>
+
+
+        <h2>
+            Everything you need for your trip
+        </h2>
+
+
+    </div>
+
+
+
+    <div class="feature-grid">
+
+
+        <!-- FEATURE 1 -->
+
+        <div class="feature-card">
+
+
+            <div class="feature-icon">
+                🤖
+            </div>
+
+
+            <h3>
+                AI Trip Planning
+            </h3>
+
+
+            <p>
+
+                Get a personalized itinerary
+                generated specially for your trip.
+
+            </p>
+
+
+        </div>
+
+
+
+        <!-- FEATURE 2 -->
+
+        <div class="feature-card">
+
+
+            <div class="feature-icon">
+                💰
+            </div>
+
+
+            <h3>
+                Smart Budget
+            </h3>
+
+
+            <p>
+
+                Plan your travel according to
+                your budget with estimated
+                daily expenses.
+
+            </p>
+
+
+        </div>
+
+
+
+        <!-- FEATURE 3 -->
+
+        <div class="feature-card">
+
+
+            <div class="feature-icon">
+                🏨
+            </div>
+
+
+            <h3>
+                Hotel Suggestions
+            </h3>
+
+
+            <p>
+
+                Discover suitable accommodation
+                options for your destination.
+
+            </p>
+
+
+        </div>
+
+
+
+        <!-- FEATURE 4 -->
+
+        <div class="feature-card">
+
+
+            <div class="feature-icon">
+                🍜
+            </div>
+
+
+            <h3>
+                Local Food
+            </h3>
+
+
+            <p>
+
+                Discover famous local dishes
+                and food recommendations.
+
+            </p>
+
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- ============================= -->
+<!-- RESULT SECTION -->
+<!-- ============================= -->
+
+<section
+    id="resultSection"
+    class="result-section"
+>
+
+
+    <div id="result">
+
+        <!--
+            Trip result will be generated
+            here by script.js
+        -->
+
+    </div>
+
+
+</section>
+
+
+
+<!-- ============================= -->
+<!-- FOOTER -->
+<!-- ============================= -->
+
+<footer>
+
+
+    <div class="footer-logo">
+
+        ✈️ TripMeta AI
+
+    </div>
+
+
+    <p>
+
+        Plan smarter.
+        Travel better. 🌍
+
+    </p>
+
+
+    <p class="copyright">
+
+        © 2026 TripMeta AI.
+        All rights reserved.
+
+    </p>
+
+
+</footer>
+
+
+
+<!-- ============================= -->
+<!-- LEAFLET MAP JAVASCRIPT -->
+<!-- ============================= -->
+
+<script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin="">
+</script>
+
+
+
+<!-- ============================= -->
+<!-- TRIPMETA JAVASCRIPT -->
+<!-- ============================= -->
+
+<script src="./script.js"></script>
+
+
+<!-- ============================= -->
+<!-- AUTH UI -->
+<!-- ============================= -->
+
+<script>
+
+    // ==========================================
+    // GET TOKEN
+    // ==========================================
+
+    function getTripMetaToken() {
+
+        return (
+            localStorage.getItem(
+                "tripmeta_token"
+            ) ||
+            sessionStorage.getItem(
+                "tripmeta_token"
+            )
+        );
+
+    }
+
+
+
+    // ==========================================
+    // GET USER
+    // ==========================================
+
+    function getTripMetaUser() {
+
+        const user =
+            localStorage.getItem(
+                "tripmeta_user"
+            ) ||
+            sessionStorage.getItem(
+                "tripmeta_user"
+            );
+
+
+        if (!user) {
+
+            return null;
+
+        }
+
+
+        try {
+
+            return JSON.parse(user);
+
+        } catch (error) {
+
+            return null;
+
+        }
+
+    }
+
+
+
+    // ==========================================
+    // LOGOUT
+    // ==========================================
+
+    function logoutTripMeta() {
+
+        localStorage.removeItem(
+            "tripmeta_token"
+        );
+
+        localStorage.removeItem(
+            "tripmeta_user"
+        );
+
+        sessionStorage.removeItem(
+            "tripmeta_token"
+        );
+
+        sessionStorage.removeItem(
+            "tripmeta_user"
+        );
+
+
+        window.location.href =
+            "./login.html";
+
+    }
+
+
+
+    // ==========================================
+    // UPDATE AUTH NAVBAR
+    // ==========================================
+
+    function updateTripMetaAuthUI() {
+
+        const authArea =
+            document.getElementById(
+                "authArea"
+            );
+
+
+        if (!authArea) {
+
+            return;
+
+        }
+
+
+        const token =
+            getTripMetaToken();
+
+
+        const user =
+            getTripMetaUser();
+
+
+
+        // ======================================
+        // LOGGED IN
+        // ======================================
+
+        if (
+            token &&
+            user
+        ) {
+
+            const firstLetter =
+                user.name
+                    ? user.name
+                        .charAt(0)
+                        .toUpperCase()
+                    : "U";
+
+
+            authArea.innerHTML = `
+
+                <div class="user-menu">
+
+                    <div class="user-info">
+
+                        <span class="user-avatar">
+
+                            ${firstLetter}
+
+                        </span>
+
+                        <span class="user-name">
+
+                            ${user.name}
+
+                        </span>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        class="logout-button"
+                        onclick="logoutTripMeta()"
+                    >
+
+                        Logout
+
+                    </button>
+
+                </div>
+
+            `;
+
+        }
+
+
+
+        // ======================================
+        // LOGGED OUT
+        // ======================================
+
+        else {
+
+            authArea.innerHTML = `
+
+                <a
+                    href="./login.html"
+                    class="login-nav-btn"
+                >
+
+                    Login
+
+                </a>
+
+            `;
+
+        }
+
+    }
+
+
+
+    // ==========================================
+    // RUN AFTER PAGE LOAD
+    // ==========================================
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        function () {
+
+            updateTripMetaAuthUI();
+
+        }
+    );
+
+</script>
+
+<script src="./developer-profile.js" defer></script>
+</body>
+
+
+
+</html>

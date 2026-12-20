@@ -1,0 +1,663 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account - TripMeta AI</title>
+    <link rel="stylesheet" href="./style.css">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        .signup-page {
+            min-height: 100vh;
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background:
+                radial-gradient(circle at 10% 20%, rgba(79,70,229,.20), transparent 30%),
+                radial-gradient(circle at 90% 80%, rgba(6,182,212,.18), transparent 30%),
+                linear-gradient(135deg,#eef2ff,#f8fafc 45%,#ecfeff);
+        }
+
+        .signup-wrapper {
+            width: min(1180px,100%);
+            min-height: 700px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            overflow: hidden;
+            border: 1px solid white;
+            border-radius: 30px;
+            background: rgba(255,255,255,.82);
+            box-shadow: 0 35px 100px rgba(15,23,42,.15);
+            backdrop-filter: blur(20px);
+        }
+
+        .signup-visual {
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding: 55px;
+            overflow: hidden;
+            color: white;
+            background: linear-gradient(145deg,#312e81,#4f46e5 48%,#0891b2);
+        }
+
+        .signup-visual::before,
+        .signup-visual::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,.08);
+        }
+
+        .signup-visual::before {
+            width: 420px;
+            height: 420px;
+            top: -200px;
+            right: -180px;
+        }
+
+        .signup-visual::after {
+            width: 320px;
+            height: 320px;
+            bottom: -180px;
+            left: -130px;
+        }
+
+        .signup-content { position: relative; z-index: 1; width: 100%; }
+
+        .signup-logo {
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 65px;
+        }
+
+        .signup-logo span,
+        .mobile-signup-logo span { color: #67e8f9; }
+
+        .signup-badge {
+            display: inline-block;
+            padding: 9px 15px;
+            border: 1px solid rgba(255,255,255,.2);
+            border-radius: 30px;
+            background: rgba(255,255,255,.12);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 22px;
+        }
+
+        .signup-content h1 {
+            margin: 0 0 20px;
+            font-size: clamp(38px,4vw,58px);
+            line-height: 1.08;
+            letter-spacing: -2px;
+        }
+
+        .signup-content h1 span { display: block; color: #a5f3fc; }
+
+        .signup-content > p {
+            max-width: 450px;
+            color: rgba(255,255,255,.82);
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 35px;
+        }
+
+        .signup-features {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 12px;
+        }
+
+        .signup-feature {
+            padding: 17px 12px;
+            border: 1px solid rgba(255,255,255,.15);
+            border-radius: 16px;
+            background: rgba(255,255,255,.10);
+        }
+
+        .signup-feature-icon { font-size: 24px; margin-bottom: 9px; }
+        .signup-feature strong { display: block; font-size: 12px; margin-bottom: 5px; }
+        .signup-feature span { font-size: 10px; color: rgba(255,255,255,.75); }
+
+        .floating-card {
+            position: absolute;
+            z-index: 2;
+            right: 7%;
+            padding: 13px 16px;
+            border: 1px solid rgba(255,255,255,.2);
+            border-radius: 14px;
+            background: rgba(255,255,255,.14);
+            font-size: 12px;
+            font-weight: 700;
+            animation: floatCard 4s ease-in-out infinite;
+        }
+
+        .floating-card.one { top: 15%; }
+        .floating-card.two { bottom: 12%; animation-delay: 1.4s; }
+
+        @keyframes floatCard {
+            50% { transform: translateY(-10px); }
+        }
+
+        .signup-form-area {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 42px 55px;
+            background: rgba(255,255,255,.9);
+        }
+
+        .mobile-signup-logo {
+            display: none;
+            text-align: center;
+            font-size: 23px;
+            font-weight: 800;
+            margin-bottom: 25px;
+        }
+
+        .mobile-signup-logo span { color: #4f46e5; }
+
+        .signup-header { margin-bottom: 22px; }
+
+        .signup-header-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            border-radius: 15px;
+            background: linear-gradient(135deg,#eef2ff,#ecfeff);
+            font-size: 23px;
+            margin-bottom: 14px;
+        }
+
+        .signup-header h2 { color: #0f172a; font-size: 28px; margin: 0 0 8px; }
+        .signup-header p { color: #64748b; font-size: 13px; line-height: 1.6; margin: 0; }
+
+        .signup-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .signup-field.full { grid-column: 1 / -1; }
+
+        .signup-field label {
+            display: block;
+            margin-bottom: 7px;
+            color: #334155;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .signup-input { position: relative; }
+
+        .signup-input > span {
+            position: absolute;
+            top: 50%;
+            left: 13px;
+            transform: translateY(-50%);
+            z-index: 1;
+        }
+
+        .signup-input input {
+            width: 100%;
+            height: 47px;
+            padding: 0 42px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 12px;
+            outline: none;
+            background: #f8fafc;
+            color: #0f172a;
+            font: inherit;
+            font-size: 13px;
+            transition: .2s;
+        }
+
+        .signup-input input:focus {
+            border-color: #6366f1;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(99,102,241,.1);
+        }
+
+        .signup-password-toggle {
+            position: absolute;
+            top: 50%;
+            right: 10px;
+            transform: translateY(-50%);
+            padding: 4px;
+            border: 0;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .password-strength { margin-top: 7px; }
+        .strength-bars { display: flex; gap: 4px; }
+        .strength-bar { height: 3px; flex: 1; border-radius: 5px; background: #e2e8f0; }
+        .strength-text { display: block; margin-top: 5px; font-size: 10px; color: #64748b; }
+
+        .signup-terms {
+            grid-column: 1 / -1;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            margin-top: 2px;
+        }
+
+        .signup-terms input { margin-top: 3px; accent-color: #4f46e5; }
+
+        .signup-terms label {
+            color: #64748b;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .signup-terms a,
+        .already-account a { color: #4f46e5; font-weight: 700; text-decoration: none; }
+
+        .create-account-btn {
+            grid-column: 1 / -1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            height: 50px;
+            border: 0;
+            border-radius: 13px;
+            color: white;
+            background: linear-gradient(135deg,#4f46e5,#7c3aed,#0891b2);
+            background-size: 200% 200%;
+            box-shadow: 0 12px 25px rgba(79,70,229,.23);
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .create-account-btn:hover { transform: translateY(-2px); }
+        .create-account-btn:disabled { opacity: .65; cursor: wait; transform: none; }
+
+        .signup-divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 18px 0;
+            color: #94a3b8;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .signup-divider::before,
+        .signup-divider::after { content: ""; height: 1px; flex: 1; background: #e2e8f0; }
+
+        .google-signup-btn {
+            width: 100%;
+            height: 46px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 12px;
+            background: white;
+            color: #334155;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .google-signup-btn:hover { background: #f8fafc; border-color: #c7d2fe; }
+        .google-icon { font-size: 19px; font-weight: 800; color: #4285f4; }
+
+        .already-account { margin-top: 20px; text-align: center; color: #64748b; font-size: 12px; }
+        .back-home-link { margin-top: 14px; text-align: center; color: #94a3b8; text-decoration: none; font-size: 11px; }
+
+        .signup-message {
+            display: none;
+            padding: 12px 14px;
+            margin-bottom: 15px;
+            border-radius: 11px;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .signup-message.error { display: block; color: #b91c1c; background: #fef2f2; border: 1px solid #fecaca; }
+        .signup-message.success { display: block; color: #047857; background: #ecfdf5; border: 1px solid #a7f3d0; }
+
+        @media (max-width: 950px) {
+            .signup-visual { padding: 35px; }
+            .signup-form-area { padding: 35px; }
+            .signup-features { grid-template-columns: 1fr; }
+            .floating-card { display: none; }
+        }
+
+        @media (max-width: 760px) {
+            .signup-page { padding: 12px; align-items: flex-start; }
+            .signup-wrapper { grid-template-columns: 1fr; min-height: auto; margin: 10px 0; border-radius: 22px; }
+            .signup-visual { display: none; }
+            .signup-form-area { padding: 30px 22px; }
+            .mobile-signup-logo { display: block; }
+            .signup-form { grid-template-columns: 1fr; }
+            .signup-field.full, .signup-terms, .create-account-btn { grid-column: auto; }
+        }
+    </style>
+</head>
+
+<body>
+<div class="signup-page">
+    <div class="signup-wrapper">
+
+        <section class="signup-visual">
+            <div class="floating-card one">🏔️ Explore the world</div>
+            <div class="floating-card two">✨ AI planned for you</div>
+
+            <div class="signup-content">
+                <div class="signup-logo">✈️ TripMeta <span>AI</span></div>
+                <div class="signup-badge">🤖 AI POWERED TRAVEL PLANNER</div>
+
+                <h1>Your next <span>adventure starts here.</span></h1>
+
+                <p>
+                    Create your free TripMeta AI account and turn your travel
+                    ideas into smart, personalized itineraries in seconds.
+                </p>
+
+                <div class="signup-features">
+                    <div class="signup-feature">
+                        <div class="signup-feature-icon">🤖</div>
+                        <strong>AI Planning</strong>
+                        <span>Smart itineraries</span>
+                    </div>
+                    <div class="signup-feature">
+                        <div class="signup-feature-icon">💰</div>
+                        <strong>Smart Budget</strong>
+                        <span>Travel within budget</span>
+                    </div>
+                    <div class="signup-feature">
+                        <div class="signup-feature-icon">🌍</div>
+                        <strong>Explore More</strong>
+                        <span>Discover new places</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="signup-form-area">
+            <div class="mobile-signup-logo">✈️ TripMeta <span>AI</span></div>
+
+            <div class="signup-header">
+                <div class="signup-header-icon">🚀</div>
+                <h2>Create your account</h2>
+                <p>Start planning unforgettable trips with TripMeta AI.</p>
+            </div>
+
+            <div id="signupMessage" class="signup-message" role="status" aria-live="polite"></div>
+
+            <form class="signup-form" id="signupForm">
+                <div class="signup-field full">
+                    <label for="signupName">Full Name</label>
+                    <div class="signup-input">
+                        <span>👤</span>
+                        <input type="text" id="signupName" placeholder="Enter your full name"
+                               autocomplete="name" minlength="2" required>
+                    </div>
+                </div>
+
+                <div class="signup-field">
+                    <label for="signupEmail">Email Address</label>
+                    <div class="signup-input">
+                        <span>✉️</span>
+                        <input type="email" id="signupEmail" placeholder="you@example.com"
+                               autocomplete="email" required>
+                    </div>
+                </div>
+
+                <div class="signup-field">
+                    <label for="signupPhone">Phone Number</label>
+                    <div class="signup-input">
+                        <span>📱</span>
+                        <input type="tel" id="signupPhone" placeholder="10 digit number"
+                               maxlength="10" autocomplete="tel" inputmode="numeric" required>
+                    </div>
+                </div>
+
+                <div class="signup-field">
+                    <label for="signupPassword">Password</label>
+                    <div class="signup-input">
+                        <span>🔒</span>
+                        <input type="password" id="signupPassword" placeholder="Create password"
+                               autocomplete="new-password" minlength="6" required>
+                        <button type="button" class="signup-password-toggle" id="passwordToggle"
+                                aria-label="Show password">👁️</button>
+                    </div>
+                    <div class="password-strength">
+                        <div class="strength-bars">
+                            <span class="strength-bar"></span>
+                            <span class="strength-bar"></span>
+                            <span class="strength-bar"></span>
+                            <span class="strength-bar"></span>
+                        </div>
+                        <span class="strength-text" id="strengthText">Password strength</span>
+                    </div>
+                </div>
+
+                <div class="signup-field">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <div class="signup-input">
+                        <span>🔐</span>
+                        <input type="password" id="confirmPassword" placeholder="Repeat password"
+                               autocomplete="new-password" required>
+                        <button type="button" class="signup-password-toggle" id="confirmToggle"
+                                aria-label="Show confirm password">👁️</button>
+                    </div>
+                </div>
+
+                <div class="signup-terms">
+                    <input type="checkbox" id="terms" required>
+                    <label for="terms">
+                        I agree to the <a href="#">Terms &amp; Conditions</a> and
+                        <a href="#">Privacy Policy</a>.
+                    </label>
+                </div>
+
+                <button type="submit" class="create-account-btn" id="createAccountBtn">
+                    <span id="submitText">Create My Account</span>
+                    <span>🚀</span>
+                </button>
+            </form>
+
+            <div class="signup-divider">OR</div>
+
+            <button type="button" class="google-signup-btn" id="googleSignupBtn">
+                <span class="google-icon">G</span>
+                Continue with Google
+            </button>
+
+            <div class="already-account">
+                Already have an account? <a href="./login.html">Login</a>
+            </div>
+
+            <a href="./index.html" class="back-home-link">← Back to TripMeta AI</a>
+        </section>
+    </div>
+</div>
+
+<script>
+    // Keep this URL aligned with the port used to start your FastAPI server.
+    const API_BASE_URL = "http://127.0.0.1:8010";
+
+    const signupForm = document.getElementById("signupForm");
+    const password = document.getElementById("signupPassword");
+    const confirmPassword = document.getElementById("confirmPassword");
+    const phone = document.getElementById("signupPhone");
+    const message = document.getElementById("signupMessage");
+    const strengthText = document.getElementById("strengthText");
+    const strengthBars = document.querySelectorAll(".strength-bar");
+    const submitButton = document.getElementById("createAccountBtn");
+    const submitText = document.getElementById("submitText");
+
+    function showMessage(text, type) {
+        message.textContent = text;
+        message.className = "signup-message " + type;
+    }
+
+    function togglePassword(input, button) {
+        const isHidden = input.type === "password";
+        input.type = isHidden ? "text" : "password";
+        button.textContent = isHidden ? "🙈" : "👁️";
+        button.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
+    }
+
+    document.getElementById("passwordToggle").addEventListener("click", () => {
+        togglePassword(password, document.getElementById("passwordToggle"));
+    });
+
+    document.getElementById("confirmToggle").addEventListener("click", () => {
+        togglePassword(confirmPassword, document.getElementById("confirmToggle"));
+    });
+
+    phone.addEventListener("input", function () {
+        this.value = this.value.replace(/\D/g, "").slice(0, 10);
+    });
+
+    password.addEventListener("input", function () {
+        const value = this.value;
+        let score = 0;
+
+        if (value.length >= 6) score++;
+        if (value.length >= 8) score++;
+        if (/[A-Z]/.test(value)) score++;
+        if (/[0-9]/.test(value)) score++;
+        if (/[^A-Za-z0-9]/.test(value)) score++;
+
+        strengthBars.forEach((bar, index) => {
+            bar.style.background = index < Math.min(score, 4) ? "#4f46e5" : "#e2e8f0";
+        });
+
+        if (!value) {
+            strengthText.textContent = "Password strength";
+        } else if (score <= 2) {
+            strengthText.textContent = "Weak password";
+        } else if (score <= 3) {
+            strengthText.textContent = "Medium password";
+        } else {
+            strengthText.textContent = "Strong password ✓";
+        }
+    });
+
+    signupForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const name = document.getElementById("signupName").value.trim();
+        const email = document.getElementById("signupEmail").value.trim();
+        const phoneNumber = phone.value.trim();
+        const passwordValue = password.value;
+        const confirmValue = confirmPassword.value;
+
+        if (name.length < 2) {
+            showMessage("Please enter your full name.", "error");
+            return;
+        }
+
+        if (!/^[6-9]\d{9}$/.test(phoneNumber)) {
+            showMessage("Please enter a valid 10-digit mobile number.", "error");
+            return;
+        }
+
+        if (passwordValue.length < 6) {
+            showMessage("Password must contain at least 6 characters.", "error");
+            return;
+        }
+
+        if (passwordValue !== confirmValue) {
+            showMessage("Passwords do not match.", "error");
+            return;
+        }
+
+        if (!document.getElementById("terms").checked) {
+            showMessage("Please accept the Terms & Conditions.", "error");
+            return;
+        }
+
+        submitButton.disabled = true;
+        submitText.textContent = "Creating account...";
+        showMessage("Connecting to TripMeta AI...", "success");
+
+        try {
+            const response = await fetch(`${API_BASE_URL}/auth/register`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    name: name,
+                    email: email,
+                    phone: phoneNumber,
+                    password: passwordValue
+                })
+            });
+
+            let data;
+            try {
+                data = await response.json();
+            } catch {
+                throw new Error("The server returned an unexpected response.");
+            }
+
+            if (!response.ok) {
+                const detail = data.detail;
+                throw new Error(
+                    typeof detail === "string"
+                        ? detail
+                        : "Registration failed. Please check your details."
+                );
+            }
+
+            // Store only the non-sensitive profile returned by the API.
+            if (data.user) {
+                localStorage.setItem("tripmeta_user", JSON.stringify(data.user));
+            }
+            localStorage.removeItem("tripmeta_logged_in");
+
+            showMessage("Account created successfully! Redirecting to login...", "success");
+            signupForm.reset();
+            strengthBars.forEach(bar => bar.style.background = "#e2e8f0");
+            strengthText.textContent = "Password strength";
+
+            setTimeout(() => {
+                window.location.href = "./login.html";
+            }, 1200);
+
+        } catch (error) {
+            if (error instanceof TypeError) {
+                showMessage(
+                    "Cannot connect to the backend. Make sure FastAPI is running on port 8010.",
+                    "error"
+                );
+            } else {
+                showMessage(error.message || "Something went wrong. Please try again.", "error");
+            }
+        } finally {
+            submitButton.disabled = false;
+            submitText.textContent = "Create My Account";
+        }
+    });
+
+    document.getElementById("googleSignupBtn").addEventListener("click", function () {
+        showMessage(
+            "Google signup is not configured yet. Please create an account using your email.",
+            "error"
+        );
+    });
+</script>
+<script src="./developer-profile.js" defer></script>
+</body>
+</html>

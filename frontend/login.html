@@ -1,0 +1,711 @@
+html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | TripMeta AI</title>
+
+    <!-- Google Sign-In SDK -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            font-family: 'Inter', sans-serif;
+            background: #f5f7ff;
+            color: #172033;
+        }
+
+        .login-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            width: 100%;
+            max-width: 1050px;
+            min-height: 640px;
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 25px 80px rgba(32, 50, 100, 0.12);
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 42px;
+            color: white;
+            background: linear-gradient(
+                145deg,
+                #3730a3,
+                #4f46e5 55%,
+                #0891b2
+            );
+        }
+
+        .hero::before,
+        .hero::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .hero::before {
+            width: 320px;
+            height: 320px;
+            right: -130px;
+            top: 100px;
+        }
+
+        .hero::after {
+            width: 230px;
+            height: 230px;
+            left: -100px;
+            bottom: 20px;
+        }
+
+        .brand,
+        .hero-content,
+        .hero-footer {
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand {
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: -0.8px;
+        }
+
+        .brand span {
+            color: #67e8f9;
+        }
+
+        .hero-content {
+            margin: 55px 0;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(30px, 3.5vw, 43px);
+            line-height: 1.2;
+            margin-bottom: 20px;
+            letter-spacing: -1.5px;
+        }
+
+        .hero-content p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #e0e7ff;
+            max-width: 380px;
+        }
+
+        .travel-card {
+            margin-top: 30px;
+            padding: 18px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+        }
+
+        .travel-card .emoji {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .travel-card h3 {
+            font-size: 16px;
+            margin-bottom: 7px;
+        }
+
+        .travel-card p {
+            font-size: 13px;
+            color: #e0e7ff;
+        }
+
+        .hero-footer {
+            font-size: 12px;
+            color: #dbeafe;
+        }
+
+        .form-section {
+            padding: 44px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: #ffffff;
+        }
+
+        .form-heading {
+            margin-bottom: 26px;
+        }
+
+        .form-heading h2 {
+            font-size: 29px;
+            letter-spacing: -1px;
+            margin-bottom: 9px;
+        }
+
+        .form-heading p {
+            color: #718096;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .field {
+            margin-bottom: 18px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+
+        .field input {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid #dce2ee;
+            border-radius: 10px;
+            outline: none;
+            font-size: 14px;
+            font-family: inherit;
+            transition: 0.2s;
+            background: #fff;
+        }
+
+        .field input:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+        }
+
+        .password-wrap {
+            position: relative;
+        }
+
+        .password-wrap input {
+            padding-right: 65px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: #4f46e5;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .forgot-row {
+            text-align: right;
+            margin-top: -4px;
+            margin-bottom: 20px;
+        }
+
+        a {
+            color: #4f46e5;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .primary-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(100deg, #4f46e5, #6366f1);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 22px rgba(79, 70, 229, 0.22);
+        }
+
+        .primary-btn:disabled {
+            opacity: 0.65;
+            cursor: wait;
+            transform: none;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin: 22px 0;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: #e5e7eb;
+        }
+
+        #googleSignInButton {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 44px;
+            width: 100%;
+        }
+
+        .message {
+            display: none;
+            margin-bottom: 16px;
+            padding: 11px 12px;
+            border-radius: 9px;
+            font-size: 13px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .message.error {
+            display: block;
+            color: #b91c1c;
+            background: #fef2f2;
+        }
+
+        .message.success {
+            display: block;
+            color: #166534;
+            background: #f0fdf4;
+        }
+
+        .signup-text {
+            margin-top: 24px;
+            text-align: center;
+            font-size: 13px;
+            color: #718096;
+        }
+
+        .signup-text a {
+            margin-left: 4px;
+        }
+
+        .back-home {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        @media (max-width: 760px) {
+            body {
+                padding: 14px;
+            }
+
+            .login-wrapper {
+                grid-template-columns: 1fr;
+                max-width: 460px;
+            }
+
+            .hero {
+                padding: 26px;
+                min-height: 220px;
+            }
+
+            .hero-content {
+                margin: 28px 0 10px;
+            }
+
+            .hero-content h1 {
+                font-size: 29px;
+            }
+
+            .hero-content p {
+                font-size: 13px;
+            }
+
+            .travel-card {
+                display: none;
+            }
+
+            .hero-footer {
+                margin-top: 15px;
+            }
+
+            .form-section {
+                padding: 32px 24px;
+            }
+
+            .form-heading h2 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="login-wrapper">
+
+        <!-- Left side -->
+        <section class="hero">
+            <div class="brand">TripMeta <span>AI</span></div>
+
+            <div class="hero-content">
+                <h1>Your next adventure starts here.</h1>
+
+                <p>
+                    Plan smarter trips, discover amazing destinations,
+                    and create travel experiences that fit your budget.
+                </p>
+
+                <div class="travel-card">
+                    <div class="emoji">🏔️ ✈️ 🌍</div>
+                    <h3>Explore more. Plan less.</h3>
+                    <p>Your personal AI travel companion, all in one place.</p>
+                </div>
+            </div>
+
+            <div class="hero-footer">
+                © 2026 TripMeta AI. Travel made simpler.
+            </div>
+        </section>
+
+        <!-- Right side -->
+        <section class="form-section">
+
+            <div class="form-heading">
+                <h2>Welcome back!</h2>
+                <p>Sign in to continue planning your next journey.</p>
+            </div>
+
+            <div id="message" class="message"
+                 role="status" aria-live="polite"></div>
+
+            <!-- Email and password login -->
+            <form id="loginForm">
+
+                <div class="field">
+                    <label for="email">Email address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="you@example.com"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="password">Password</label>
+
+                    <div class="password-wrap">
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            id="togglePassword"
+                        >Show</button>
+                    </div>
+                </div>
+
+                <div class="forgot-row">
+                    <a href="./forgot-password.html">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="primary-btn" id="loginButton">
+                    Sign In
+                </button>
+            </form>
+
+            <!-- Google login: keep this element only once -->
+            <div class="divider">
+                <span>or continue with</span>
+            </div>
+
+            <div id="googleSignInButton"></div>
+
+            <p class="signup-text">
+                Don't have an account?
+                <a href="./signup.html">Create account</a>
+            </p>
+
+            <a href="./index.html" class="back-home">← Back to home</a>
+        </section>
+    </main>
+
+    <script>
+        const API_BASE_URL = "http://127.0.0.1:8001";
+
+        /*
+         * This must match the actual Web application Client ID
+         * configured in backend/.env and Google Cloud Console.
+         * Never put a Google Client Secret in frontend code.
+         */
+        const GOOGLE_CLIENT_ID =
+            "22165426032-9e5g9fn7gp4p0v1dsigqqv9fas3f2k8r.apps.googleusercontent.com";
+
+        const loginForm = document.getElementById("loginForm");
+        const loginButton = document.getElementById("loginButton");
+        const messageBox = document.getElementById("message");
+        const passwordInput = document.getElementById("password");
+        const togglePassword = document.getElementById("togglePassword");
+        const googleButtonContainer =
+            document.getElementById("googleSignInButton");
+
+        function showMessage(message, type = "error") {
+            messageBox.textContent = message;
+            messageBox.className = "message " + type;
+        }
+
+        function clearMessage() {
+            messageBox.textContent = "";
+            messageBox.className = "message";
+        }
+
+        // Show / hide password
+        togglePassword.addEventListener("click", () => {
+            const hidden = passwordInput.type === "password";
+
+            passwordInput.type = hidden ? "text" : "password";
+            togglePassword.textContent = hidden ? "Hide" : "Show";
+        });
+
+        // Email and password login
+        loginForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            clearMessage();
+
+            const email = document.getElementById("email").value.trim();
+            const password = passwordInput.value;
+
+            loginButton.disabled = true;
+            loginButton.textContent = "Signing in...";
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/auth/login`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json().catch(() => ({}));
+
+                if (!response.ok) {
+                    throw new Error(
+                        data.detail ||
+                        data.message ||
+                        "Login failed. Check your credentials."
+                    );
+                }
+
+                const user = data.user || data;
+
+                localStorage.setItem("tripmeta_user", JSON.stringify({
+                    name: user.name || user.full_name || "",
+                    email: user.email || email
+                }));
+
+                if (data.access_token) {
+                    localStorage.setItem("tripmeta_token", data.access_token);
+                }
+
+                showMessage("Login successful! Redirecting...", "success");
+
+                setTimeout(() => {
+                    window.location.href = "./index.html";
+                }, 700);
+
+            } catch (error) {
+                showMessage(
+                    error.message.includes("Failed to fetch")
+                        ? "Backend se connection nahi ho raha. Check karo ki FastAPI port 8001 par running hai."
+                        : error.message
+                );
+            } finally {
+                loginButton.disabled = false;
+                loginButton.textContent = "Sign In";
+            }
+        });
+
+        // Handle Google credential
+        async function handleGoogleCredential(response) {
+            clearMessage();
+            showMessage("Google account verify ho raha hai...", "success");
+
+            try {
+                const apiResponse = await fetch(
+                    `${API_BASE_URL}/auth/google`,
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            credential: response.credential
+                        })
+                    }
+                );
+
+                const data = await apiResponse.json().catch(() => ({}));
+
+                if (!apiResponse.ok) {
+                    throw new Error(
+                        data.detail ||
+                        data.message ||
+                        "Google login failed."
+                    );
+                }
+
+                const user = data.user || data;
+
+                localStorage.setItem("tripmeta_user", JSON.stringify({
+                    name: user.name || user.full_name || "",
+                    email: user.email || ""
+                }));
+
+                if (data.access_token) {
+                    localStorage.setItem("tripmeta_token", data.access_token);
+                }
+
+                showMessage(
+                    "Google login successful! Redirecting...",
+                    "success"
+                );
+
+                setTimeout(() => {
+                    window.location.href = "./index.html";
+                }, 700);
+
+            } catch (error) {
+                showMessage(
+                    error.message.includes("Failed to fetch")
+                        ? "Backend se connection nahi ho raha. Server aur CORS settings check karo."
+                        : error.message
+                );
+            }
+        }
+
+        // Initialize Google Sign-In
+        function initializeGoogleLogin() {
+            if (
+                !window.google ||
+                !window.google.accounts ||
+                !window.google.accounts.id
+            ) {
+                return false;
+            }
+
+            if (
+                !GOOGLE_CLIENT_ID ||
+                GOOGLE_CLIENT_ID.includes("2216542n7gq4p0v1dsigqqv9fas3f2k8r.apps.googleusercontent.com")
+            ) {
+                showMessage(
+                    "Google Web Client ID configure nahi hai. Actual Client ID add karo."
+                );
+                return true;
+            }
+
+            try {
+                window.google.accounts.id.initialize({
+                    client_id: GOOGLE_CLIENT_ID,
+                    callback: handleGoogleCredential
+                });
+
+                googleButtonContainer.innerHTML = "";
+
+                window.google.accounts.id.renderButton(
+                    googleButtonContainer,
+                    {
+                        type: "standard",
+                        theme: "outline",
+                        size: "large",
+                        text: "continue_with",
+                        shape: "rectangular",
+                        width: Math.min(
+                            320,
+                            googleButtonContainer.clientWidth || 320
+                        ),
+                        logo_alignment: "left"
+                    }
+                );
+
+                return true;
+
+            } catch (error) {
+                console.error("Google initialization error:", error);
+                showMessage(
+                    "Google login initialize nahi hua. Client ID aur Google Cloud settings check karo."
+                );
+                return true;
+            }
+        }
+
+        // Google SDK loads asynchronously; wait until it is ready.
+        let googleAttempts = 0;
+
+        const googleLoader = setInterval(() => {
+            googleAttempts++;
+
+            const initialized = initializeGoogleLogin();
+
+            if (initialized || googleAttempts >= 30) {
+                clearInterval(googleLoader);
+
+                if (
+                    !initialized &&
+                    (!window.google ||
+                     !window.google.accounts ||
+                     !window.google.accounts.id)
+                ) {
+                    showMessage(
+                        "Google Sign-In load nahi hua. Internet connection check karo aur page refresh karo."
+                    );
+                }
+            }
+        }, 300);
+    </script>
+    <script src="./developer-profile.js" defer></script>
+</body>
+
+</html>
